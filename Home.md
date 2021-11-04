@@ -1,0 +1,9 @@
+Welcome to the eBike-system wiki!
+# System Design Specification
+## eBike-system
+![Girl_Riding_Scooter](https://user-images.githubusercontent.com/71514079/140414202-4322c1c3-1909-45c1-9e0b-85042ee49ebc.jpg)
+## Contributors
+Daniel Andersson
+Robert Israelsson
+Robin Granqvist
+Sofia Herelius
