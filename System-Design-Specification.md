@@ -6,10 +6,10 @@ Robert Israelsson,
 Robin Granqvist &
 Sofia Herelius
 
-### Innehållsförteckning
+## Innehållsförteckning
 - [System Design Specification](#system-design-specification)
   * [eBike-system](#ebike-system)
       - [Contributors](#contributors)
 
-### Referenser
+## Referenser
 [1] Cykla i Göteborg: Elsparkcyklar, https://goteborg.se/wps/portal/start/gator-vagar-och-torg/cykling-och-cykelvagar/elsparkcyklar
