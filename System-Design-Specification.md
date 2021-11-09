@@ -16,13 +16,13 @@ Syftet med detta system är att hantera uthyrning av elsparkcyklar i svenska st�
 <br/><br/>
 
 ## Cykelprogram
-###Beskrivning
+### Beskrivning
 
 Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutterna som cyklas är framslumpade bland ett antal för-definierade rutter för varje stad. Cyklarna i simlutionen rör sig med en fram-slumpad hastighet på mellan 5 - 20 km/h.
 
 Alla cyklar som simuleras rapporterar sin position en gång per sekund. Detta sker genom anrop till api:et och databasen uppdateras med cyklarnas positioner. De för-definierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklient och mobil applikation.
 
-###
+### Enkel översikt av systemet
 Programmet består av 3 st huvud delar. Roten i programmet är ”main”, här tas antalet cyklar som ska användas i simulationen emot och en instans skapas av klassen ”BikeController”. Till denna instans skickas en parameter med antalet cyklar.
 
 Klassen BikeController har till uppgift att generera ett antal ”Bike” objekt. Dessa objekt ska initieras med en rutt med punkter som cykeln ska följa. Antal lat/long punkter i denna rutt baseras på en hastighet som cykeln ska följa. Detta gör individuellt för varje cykel. När alla beräkningar är färdiga och alla cyklar är initierade startas simulationen. Detta görs med en loop som uppdaterar cyklarnas position i deras respektive rutter med en sekunds mellanrum.
