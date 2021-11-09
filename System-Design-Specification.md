@@ -31,7 +31,15 @@ Klassen BikeController har till uppgift att generera ett antal ”Bike” objekt
 
 ### Detaljerad översikt
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/main.png)
+
+Modulen "main" har till uppgift att ladda den fördefinierade datan som behövs för att köra programmet. Denna datan innehåller bland annat koordinater för de fördefinierade rutterna som cyklarna ska kunna följa. Varje rutt är lagrad med endast "ändpunkter" för delsträckorna i rutten. Varje rutt behöver därför beräknas så att ett antal punkter skapas mellan varje ändpunkt. Intervallet för dessa ändpunkter baseras på den framslumpade farten som cykeln ska hålla. Utöver detta laddas också fördefinierade områden för godkända parkeringsområden in.
+
+Efter att all data är laddad och bekräknad, initieras modulen BikeController med datan.
+  
+
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/BikeController.png)
+
+
 
 
 
