@@ -22,6 +22,8 @@ Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutt
 
 Alla cyklar som simuleras rapporterar sin position en gång per sekund. Detta sker genom anrop till api:et och databasen uppdateras med cyklarnas positioner. De för-definierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklient och mobil applikation.
 
+![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike-overview.png)
+
 ### Enkel översikt av systemet
 Programmet består av 3 st huvud delar. Roten i programmet är ”main”, här tas antalet cyklar som ska användas i simulationen emot och en instans skapas av klassen ”BikeController”. Till denna instans skickas en parameter med antalet cyklar.
 
