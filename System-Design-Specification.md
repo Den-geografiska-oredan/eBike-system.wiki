@@ -39,6 +39,8 @@ Efter att all data är laddad och bekräknad, initieras modulen BikeController m
 
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/BikeController.png)
 
+Modulen BikeController har till uppgift att skapa ett givet antal cykel-objekt och initera dessa med slumpmässigt utvalda rutter, baserade på hastighet. Efter att alla cyklarna är initierade så körs de genom att BikeController flyttar fram deras positioner längs respektive cykels planerade rutt. Detta görs med ett intervall på 10 sekunder. För varje iteration kontrolleras också om respektive cykels position ligger inom ett fördefinierat parkeringsområde.
+
 
 
 
