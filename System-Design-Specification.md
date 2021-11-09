@@ -29,6 +29,11 @@ Programmet består av 3 st huvud delar. Roten i programmet är ”main”, här 
 
 Klassen BikeController har till uppgift att generera ett antal ”Bike” objekt. Dessa objekt ska initieras med en rutt med punkter som cykeln ska följa. Antal lat/long punkter i denna rutt baseras på en hastighet som cykeln ska följa. Detta gör individuellt för varje cykel. När alla beräkningar är färdiga och alla cyklar är initierade startas simulationen. Detta görs med en loop som uppdaterar cyklarnas position i deras respektive rutter med en sekunds mellanrum.
 
+### Detaljerad översikt
+![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/main.png)
+![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/BikeController.png)
+
+
 
 ## Referenser
 [1] Cykla i Göteborg: Elsparkcyklar, https://goteborg.se/wps/portal/start/gator-vagar-och-torg/cykling-och-cykelvagar/elsparkcyklar
