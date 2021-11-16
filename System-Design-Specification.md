@@ -12,7 +12,7 @@ Sofia Herelius
 <br/><br/>
 
 ## Översikt
-Syftet med detta system är att hantera uthyrning av elsparkcyklar i svenska städer. Datasystemet innehåller följande delar: backend byggt med ramverket Laravel med koppling till en MongoDB-databas, REST-API byggt med ramverket Laravel, cykelprogram skrivet i python, administrativt webbgränssnitt byggt med ramverket React, webbgränssnitt för kunden byggt med ramverket React samt en applikation för kunden byggt med React tillsammans med Cordova. Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det sträcker sig till flera tusentals kunder och cyklar.
+Syftet med detta system är att hantera uthyrning av elsparkcyklar i svenska städer. Datasystemet innehåller följande delar: REST-API byggt med ramverket Laravel, en MongoDB-databas, cykelprogram skrivet i python, administrativt webbgränssnitt byggt med ramverket React, webbgränssnitt för kunden byggt med ramverket React samt en applikation för kunden byggt med React tillsammans med Cordova. Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det sträcker sig till flera tusentals kunder och cyklar.
 <br/><br/>
 
 ![Översikt av systemet](https://github.com/DMoest/eBike-system/blob/master/images/översikt.png)
