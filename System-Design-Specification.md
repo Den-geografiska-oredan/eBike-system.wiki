@@ -8,6 +8,10 @@ Sofia Herelius
 <br/><br/>
 ## Innehållsförteckning
 - [Översikt](#-versikt)
+- [Cykelprogram](#cykelprogram)
+  * [Beskrivning](#beskrivning)
+  * [Enkel översikt av systemet](#enkel--versikt-av-systemet)
+  * [Detaljerad översikt](#detaljerad--versikt)
 - [Referenser](#referenser)
 <br/><br/>
 
