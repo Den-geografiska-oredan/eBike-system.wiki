@@ -5,6 +5,7 @@ Daniel Andersson,
 Robert Israelsson,
 Robin Granqvist &
 Sofia Herelius
+- Blekinge Tekniska Högskola HT2021
 <br/><br/>
 ## Innehållsförteckning
 - [Översikt](#-versikt)
@@ -19,10 +20,20 @@ Sofia Herelius
 <br/><br/>
 
 ## Översikt
-Syftet med detta system är att hantera uthyrning av elsparkcyklar i svenska städer. Datasystemet innehåller följande delar: REST-API byggt med ramverket Laravel, en MongoDB-databas, cykelprogram skrivet i python, administrativt webbgränssnitt byggt med ramverket React, webbgränssnitt för kunden byggt med ramverket React samt en applikation för kunden byggt med React tillsammans med Cordova. Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det har kapacitet för flera tusentals kunder och cyklar.
+Detta är en dokumentation av systemspecifikationer för ett uthyrningssystem av elsparkcyklar i ett antal svenska städer. Syftet med dokumentationer är att ge en tydlig översikt över systemets olika delar samt lösningar på hur utvecklingen av dessa kommer ske.
 
-### Arktitektur
-EBike-systemets arkitektur påminner om _N-tier_-arkitektur även kallad _Multi-tier_-arkitektur, vilket innebär att systemet är byggt i olika lager/nivåer. Man brukar framför allt prata om tre olika lager: 
+Systemet innehåller följande delar: 
+- Dokumentbaserad databas i _MongoDB_
+- REST API byggt med PHP-ramverket _Laravel_
+- Program för simulering av cykelaktivitet skrivet i _Python_
+- Administrativt webbgränssnitt byggt med Javascriptramverket _React_
+- Webbgränssnitt för kunder byggt med _React _
+- Kundapplikation byggt med _React_ tillsammans med _Cordova_
+
+Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det har kapacitet för flera tusentals kunder och cyklar.
+
+## Arktitektur
+EBike-systemets arkitektur påminner om _N-tier_-arkitektur (även kallad _Multi-tier_-arkitektur), vilket innebär att systemet är byggt i olika lager/nivåer. Man brukar framför allt prata om dessa tre olika lager: 
 - presentation tier
 - logic tier 
 - data tier
