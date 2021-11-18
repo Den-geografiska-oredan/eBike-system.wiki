@@ -131,19 +131,19 @@ I detta system är det viktigt att kunna visualisera positioner för både cykla
 
 ### Hantering av data
 
-Eftersom data från REST API'et kommer att stå för majoriteten av funktionaliteten i gränssnitten behöver vi kunna hämta och skicka data på ett så enkelt sätt som möjligt. Därav har vi valt att använda oss av paketet _Axios_ istället för Javascript's egna fetch API. Valet är gjort enligt utvecklarnas preferenser.
+Eftersom REST API'et kommer att stå för majoriteten av den dynamiska funktionaliteten i applikationerna behöver vi kunna hämta och skicka data genom det på ett så smidigt sätt som möjligt. Därav har vi valt att använda oss av paketet _Axios_ istället för Javascript's egna fetch API. Valet är gjort enligt utvecklarnas preferenser.
 
 ### Struktur av gränssnitten
 
 Två av de tre gränssnitten, det administrativa och kundens webbgrässnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren beslutar vilka funktionaliteter den får ta del av. Detta ger oss bl.a. möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten samt förenklar arbetet med att hålla ett konsekvent utseende på gränssnitten.
 
-**// Jobbar vidare här**
+Det tredje gränssnittet, kundapplikationen, kommer även den utvecklas i React.js. Dock kommer denna byggas ut till en mobilapp genom Cordova, samt innehålla mer specifik funktionalitet, vilket ger oss anledning till att bygga upp denna från grunden istället.
 
 ### UI/UX
 
 För att komma fram till en inledande struktur av gränssnitten använder vi oss av bl.a. Adobe XD för att på ett snabbt sätt kunna utveckla wireframes för de olika sidorna, komponenter, struktur och flöden för användare. Dessa kan vi sedan fortsätta utveckla och förbättra visuellt, för att sedan implementera uppdateringarna i kod.
 
-### Authentication
+### Autentisering
 
 ## Administrativt webbgränssnitt
 
