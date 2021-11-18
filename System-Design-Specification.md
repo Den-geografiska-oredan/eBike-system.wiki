@@ -27,16 +27,16 @@ EBike-systemets arkitektur påminner om _N-tier_-arkitektur även kallad _Multi-
 - logic tier 
 - data tier
 
-### Presentation tier
+#### Presentation tier
 Det ytligaste lagret, _presentation tier_, är användargränssnittet vars funktion framförallt är att översätta systemets funktioner och data till information som användaren kan förstå och agera på. I detta system består lagret av tre olika delar:
 - Admingränssnittet
 - Kundgränssnittet
 - Kund-appen
 
-### Logic tier
+#### Logic tier
 Det mellersta lagret, _logic tier_, koordinerar systemet genom att flytta och bearbeta data mellan de två omgivande lagren. I detta system består lagret av ett REST API skapat i PHP-ramverket Laravel, och fungerar som en brygga för de omslutande lagrena.
 
-### Data tier
+#### Data tier
 Längst in ligger _data tier_ där all data som används i systemet lagras. I detta systemet består detta lager av en MongoDB-databas.
 <br/><br/>
 
