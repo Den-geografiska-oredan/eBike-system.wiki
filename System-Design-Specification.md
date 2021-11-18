@@ -119,10 +119,10 @@ För att på ett så smärtfritt sätt som möjligt kunna uppnå dessa krav, har
 
 ### Detaljbeskrivning
 Administratören skall ha tillgång till en stor del av datan som åker runt i hela systemet. Detta innefattar data relaterad till bl.a:
-- cyklar och dess positioner samt antal
-- stationer och dess positioner samt antal
-- kunder och dess data
-- karta med automatiskt uppdaterad positionsdata
+- Cyklar och dess positioner samt antal
+- Stationer och dess positioner samt antal
+- Kunder och dess data
+- Karta med konstant uppdaterad positionsdata
 
 Dessutom skall man låta administratören hantera kunderna, dvs. radera (blockera) och editera dessa vid behov.
 
