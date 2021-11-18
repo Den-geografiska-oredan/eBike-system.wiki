@@ -34,21 +34,23 @@ Det är även möjligt att simulera hela systemets drift för att visa upp hur s
 
 ## Arktitektur
 EBike-systemets arkitektur påminner om _N-tier_-arkitektur (även kallad _Multi-tier_-arkitektur), vilket innebär att systemet är byggt i olika lager/nivåer. Man brukar framför allt prata om dessa tre olika lager: 
-- presentation tier
-- logic tier 
-- data tier
+- Presentation tier
+- Logic tier 
+- Data tier
+
+Dessa tre lager bildar tillsammans en helhet av ett funktionellt system.
 
 #### Presentation tier
-Det ytligaste lagret, _presentation tier_, är användargränssnittet vars funktion framförallt är att översätta systemets funktioner och data till information som användaren kan förstå och agera på. I detta system består lagret av tre olika delar:
+Det ytligaste lagret, _presentation tier_, är användargränssnitt vars funktion framförallt är att översätta systemets funktioner och data till information som användaren kan förstå och agera på. I detta system består detta lager av tre olika delar:
 - Admingränssnittet
 - Kundgränssnittet
 - Kund-appen
 
 #### Logic tier
-Det mellersta lagret, _logic tier_, koordinerar systemet genom att flytta och bearbeta data mellan de två omgivande lagren. I detta system består lagret av ett REST API skapat i PHP-ramverket Laravel, och fungerar som en brygga för de omslutande lagrena.
+Det mellersta lagret, _logic tier_, koordinerar systemet genom att flytta och bearbeta data mellan de två omgivande lagren. I detta system består detta lager av ett REST API byggt i PHP-ramverket Laravel, vilket fungerar som en brygga för de omslutande lagrena.
 
 #### Data tier
-Längst in ligger _data tier_ där all data som används i systemet lagras. I detta systemet består detta lager av en MongoDB-databas.
+Längst in ligger _data tier_, där all data som används i systemet lagras. I detta systemet består detta lager av en dokumentbaserad databas i MongoDB Atlas.
 <br/><br/>
 
 ![Översikt av systemet](https://github.com/DMoest/eBike-system/blob/master/images/översikt.png)
