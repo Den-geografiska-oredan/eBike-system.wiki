@@ -27,7 +27,7 @@ Systemet innehåller följande delar:
 - REST API byggt med PHP-ramverket _Laravel_
 - Program för simulering av cykelaktivitet skrivet i _Python_
 - Administrativt webbgränssnitt byggt med Javascriptramverket _React_
-- Webbgränssnitt för kunder byggt med _React _
+- Webbgränssnitt för kunder byggt med _React_
 - Kundapplikation byggt med _React_ tillsammans med _Cordova_
 
 Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det har kapacitet för flera tusentals kunder och cyklar.
