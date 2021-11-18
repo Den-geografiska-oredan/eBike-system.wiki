@@ -115,7 +115,7 @@ Trots att systemet är långt från färdigt så har vi tagit de stora och vikti
 ## Webbgränssnitt för administratör
 En mycket viktig del av alla typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver. I detta fall har administratören flera viktiga funktioner som behöver implementeras.
 
-För att på ett så smärtfritt sätt som möjligt kunna uppnå dessa krav, har vi alltså valt oss att använda ett ramverk som heter React. Detta är ett mycket populärt ramverk (källa) utvecklat av Meta (tidigare Facebook). Ramverket är valt dels pga. gruppmedlemmarnas (utvecklarnas) tidigare erfarenhet av Javascript-ramverk, samt populäriteten av React, vilket förenklar självinlärningen för de medlemmar som inte har erfarenhet av React sedan tidigare.
+För att på ett så smärtfritt sätt som möjligt kunna uppnå dessa krav, har vi alltså valt oss att använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk (källa) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. Ramverket har vi valt dels pga. gruppmedlemmarnas (utvecklarnas) tidigare erfarenhet av Javascriptramverk, samt pga. Reacts populäritet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar självinlärningen för de medlemmar som inte har erfarenhet av ramverket sedan tidigare.
 
 ### Detaljbeskrivning
 Administratören skall ha tillgång till en stor del av datan som åker runt i hela systemet. Detta innefattar data relaterad till bl.a:
