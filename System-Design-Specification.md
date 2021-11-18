@@ -96,14 +96,21 @@ Administratören skall ha tillgång till en stor del av datan som åker runt i h
 
 Dessutom skall man låta administratören hantera kunderna, dvs. radera (blockera) och editera dessa vid behov.
 
+### Struktur av applikation
+
+Vi har valt att dela upp administratrionsgränssnittets olika delar i separata sidor, uppdelade enligt kategori. Detta betyder alltså att administratören på ett enkelt sätt kan navigera sig mellan cyklar, stationer, städer och kunder. (VÄLJA STAD FÖRST, OCH ALL DATA VISAS ENLIGT VALET?).
+
+// Jobbar vidare här
+
 ### Hämtning av data
 
 Genom att bygga upp ett backend API som tillåter dessa funktionaliteter, kan vi sedan implementera dessa i React genom ett bibliotek kallat "Axios", vilket är ett alternativ till Javascript's egna fetch API. Valet är endast gjort enligt preferens av utvecklarna.
 
-### Struktur av applikation
+// Jobbar vidare här
 
+### Kartor (Leaflet)
 
-### Kartor
+### Authentication
 
 ### User flow
 
