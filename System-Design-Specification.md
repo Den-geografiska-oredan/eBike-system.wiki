@@ -22,7 +22,22 @@ Sofia Herelius
 Syftet med detta system är att hantera uthyrning av elsparkcyklar i svenska städer. Datasystemet innehåller följande delar: REST-API byggt med ramverket Laravel, en MongoDB-databas, cykelprogram skrivet i python, administrativt webbgränssnitt byggt med ramverket React, webbgränssnitt för kunden byggt med ramverket React samt en applikation för kunden byggt med React tillsammans med Cordova. Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det har kapacitet för flera tusentals kunder och cyklar.
 
 ### Arktitektur
-EBike-systemets arkitektur påminner om N-tier-arkitektur även kallad Multi-tier-arkitektur, vilket innebär att systemet är byggt i olika lager/nivåer. Man brukar framför allt prata om tre olika lager: “presentation tier”, “logic tier” och “data tier”. Det ytligaste lagret, presentation tier, är användargränssnittet vars funktion framförallt är att översätta systemets funktioner och data till information som användaren kan förstå och agera på. I detta system består lagret av tre olika delar: admin-gränssnittet, kund-gränssnittet samt kund-appen. Det mellersta lagret, logic tier, koordinerar systemet genom att flytta och bearbeta data mellan de två omgivande lagren. I detta system består lagret av ett REST-API skapat med Laravel och fungerar som en brygga för de omslutande lagrena. Längst in ligger data tier där all data som används i systemet lagras, i detta systemet består detta lager av en MongoDB-databas.
+EBike-systemets arkitektur påminner om _N-tier_-arkitektur även kallad _Multi-tier_-arkitektur, vilket innebär att systemet är byggt i olika lager/nivåer. Man brukar framför allt prata om tre olika lager: 
+- presentation tier
+- logic tier 
+- data tier
+
+### Presentation tier
+Det ytligaste lagret, _presentation tier_, är användargränssnittet vars funktion framförallt är att översätta systemets funktioner och data till information som användaren kan förstå och agera på. I detta system består lagret av tre olika delar:
+- Admingränssnittet
+- Kundgränssnittet
+- Kund-appen
+
+### Logic tier
+Det mellersta lagret, _logic tier_, koordinerar systemet genom att flytta och bearbeta data mellan de två omgivande lagren. I detta system består lagret av ett REST API skapat i PHP-ramverket Laravel, och fungerar som en brygga för de omslutande lagrena.
+
+### Data tier
+Längst in ligger _data tier_ där all data som används i systemet lagras. I detta systemet består detta lager av en MongoDB-databas.
 <br/><br/>
 
 ![Översikt av systemet](https://github.com/DMoest/eBike-system/blob/master/images/översikt.png)
