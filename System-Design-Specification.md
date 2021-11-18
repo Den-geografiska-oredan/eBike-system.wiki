@@ -113,23 +113,42 @@ Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida o
 Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut.   
 
 ## Webbgränssnitt
-TODO: Skriv allmänt om de olika gränssnitten
 
-### Hämtning av data
+Systemens tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna använda sig av och hantera systemet. Som tidigare nämnt finns det tre olika gränssnitt i detta system:
 
-Genom att bygga upp ett backend API som tillåter dessa funktionaliteter, kan vi sedan implementera dessa i React genom ett bibliotek kallat "Axios", vilket är ett alternativ till Javascript's egna fetch API. Valet är endast gjort enligt preferens av utvecklarna.
+- Administrativt gränssnitt (React.js, Web)
+- Kundgränssnitt (React.js, Web)
+- Kundapplikation (React.js, Cordova)
 
-// Jobbar vidare här
+För att på ett så smärtfritt sätt som möjligt kunna uppnå de utsatta kraven för applikationens gränssnitt, har vi alltså valt oss att främst använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk **(källa)** utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
 
-### Kartor (Leaflet)
+Ramverket har vi valt dels pga. utvecklarnas tidigare erfarenhet av Javascriptbaserade ramverk, samt pga. Reacts populäritet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar självinlärningen för de medlemmar som inte har tidigare erfarenhet av ramverket.
+
+De tre nämnda gränssnitten kommer att beskrivas i detalj lite senare i rapporten, men innan dess kommer vi gå igenom några lösningar på funktionalitet som krävs för att uppnå kraven i kravspecifikationen, vilka är gemensamma för två eller alla olika gränssnitten.
+
+### Kartor
+
+I detta system är det viktigt att kunna visualisera positioner för både cyklar, stationer och parkeringsplatser. En självklar lösning på detta är att använda sig av kartor, vilket vi valt att göra genom användning av paketet _Leaflet_. Eftersom detta paket är relativt välkänt har ett React-optimerad variant vid namn _React-Leaflet_ skapats. Detta paket förenklar användningen genom att bryta ut orginalfunktionaliteten av Leaflet i komponenter för t.ex. kartan, markers och informationsrutor.
+
+### Hantering av data
+
+Eftersom data från REST API'et kommer att stå för majoriteten av funktionaliteten i gränssnitten behöver vi kunna hämta och skicka data på ett så enkelt sätt som möjligt. Därav har vi valt att använda oss av paketet _Axios_ istället för Javascript's egna fetch API. Valet är gjort enligt utvecklarnas preferenser.
+
+### Struktur av gränssnitten
+
+Två av de tre gränssnitten, det administrativa och kundens webbgrässnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren beslutar vilka funktionaliteter den får ta del av. Detta ger oss bl.a. möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten samt design.
+
+**// Jobbar vidare här**
+
+### UI/UX
+
+För att komma fram till en inledande struktur av gränssnitten använder vi oss av bl.a. Adobe XD för att på ett snabbt sätt kunna utveckla wireframes för de olika sidorna, komponenter, struktur och flöden för användare. Dessa kan vi sedan fortsätta utveckla och förbättra visuellt, för att sedan implementera uppdateringarna i kod.
 
 ### Authentication
 
-### Administrativt webbgränssnitt
+## Administrativt webbgränssnitt
 
 En mycket viktig del av alla typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver. I detta fall har administratören flera viktiga funktioner som behöver implementeras.
-
-För att på ett så smärtfritt sätt som möjligt kunna uppnå dessa krav, har vi alltså valt oss att använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk (källa) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. Ramverket har vi valt dels pga. gruppmedlemmarnas (utvecklarnas) tidigare erfarenhet av Javascriptramverk, samt pga. Reacts populäritet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar självinlärningen för de medlemmar som inte har erfarenhet av ramverket sedan tidigare.
 
 Administratören skall ha tillgång till en stor del av datan som åker runt i hela systemet. Detta innefattar data relaterad till bl.a:
 - Cyklar och dess positioner samt antal
