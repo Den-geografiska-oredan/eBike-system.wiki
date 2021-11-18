@@ -114,7 +114,7 @@ Trots att systemet är långt från färdigt så har vi tagit de stora och vikti
 
 ## Webbgränssnitt
 
-Systemens tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna använda sig av och hantera systemet. Som tidigare nämnt finns det tre olika gränssnitt i detta system:
+Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Som tidigare nämnt finns det tre olika gränssnitt i detta system:
 
 - Administrativt gränssnitt (React.js, Web)
 - Kundgränssnitt (React.js, Web)
