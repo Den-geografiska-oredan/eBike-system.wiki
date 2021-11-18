@@ -164,22 +164,26 @@ Dessa innefattar data relaterad till bl.a:
 - Kartor med uppdaterad positionsdata för olika objekt
 
 ### Inloggning (Administratör)
-Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, vilken måste matcha den inloggande användaren. Detta betyder att ingen obehörig skall ha möjlighet att få ta del av administratörens funktionalitet.
+Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, vilken måste matcha den inloggande användaren. Detta betyder att ingen obehörig skall ha möjlighet att få ta del av administratörens funktionalitet. Datan skickas på ett säkrat sätt genom ett formulär till API'et, och autentiseras m.h.a. oAuth.
 
 ### Val av stad
-För att hålla gränssnittet organiserat och inte behöva hämta ut stora mängder data i onödan får administratören välja vilken stad den vill hämta data för. Denna data innefattar alla de punkter nämnda ovan, från cyklar till kunder.
+För att hålla gränssnittet organiserat, och inte behöva hämta ut stora mängder data i onödan, får administratören välja vilken stad den vill hämta ut data för. Denna data innefattar alla de punkter nämnda ovan, dvs. cyklar, stationer och kunder.
 
 ### Cyklar & stationer
 Som nämnt ovan använder vi oss av kartbiblioteket Leaflet för att visualisera positioner för cyklar och på en karta. Genom att implementera funktionalitet för att kalla på API'et vart 10:e sekund, får administratören konstant uppdaterad data som skrivs ut på en karta för den valda staden. Detta görs genom att hämta ut objektens koordinater och skriva ut _markers_ på en karta medan den ständigt uppdateras av cykelsimuleringsprogrammet.
 
 ### Kundinformation
-Kundernas data hämtas ut genom API'et och skrivs ut i tabeller på sin egna sida. Här finns knappar för varje kund vilket ger möjlighet att editera eller ta bort kundinformation.
+Kundernas data hämtas ut genom API'et och skrivs ut i tabeller på sin egna sida. Här finns knappar för varje kund vilket ger möjlighet att editera eller ta bort kundinformation. Informationen skickas sedan genom API'et för att registreras och uppdateras i databasen.
 
-// Jobbar vidare här
+TODO: Jobba vidare med detta
 
 ## Webbgränssnitt för kunder
 
+// TODO: beskriv hur gränssnittet ser ut för kunder
+
 ## Applikation för kunder
+
+// TODO: beskriv hur mobilapplikationen ser ut för kunder
 
 ## Referenser
 [1] Cykla i Göteborg: Elsparkcyklar, https://goteborg.se/wps/portal/start/gator-vagar-och-torg/cykling-och-cykelvagar/elsparkcyklar
