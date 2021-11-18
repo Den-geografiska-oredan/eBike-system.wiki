@@ -51,6 +51,8 @@ Det mellersta lagret, _logic tier_, koordinerar systemet genom att flytta och be
 
 #### Data tier
 Längst in ligger _data tier_, där all data som används i systemet lagras. I detta systemet består detta lager av en dokumentbaserad databas i MongoDB Atlas.
+
+Längst ned på bilden nedan kan man se en enkel visualisation av dessa tre lager.
 <br/><br/>
 
 ![Översikt av systemet](https://github.com/DMoest/eBike-system/blob/master/images/översikt.png)
