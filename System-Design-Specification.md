@@ -74,8 +74,31 @@ När det kommer till frontend valde vi mellan React och Vue då det var de ramve
 
 För våran kund-applikation valde vi mellan att använda oss av React Native eller React i kombination med Cordova. I och med att vi kommit fram till att använda React som ramverk skulle flytten till React Native vara relativt naturlig. Men efter lite efterforskning funderade vi på om Cordova inte var det bättre alternativet för just detta projekt. React Native hade varit bättre om vi var inriktade på att skapa en faktiskt native mobilapplikation och hade lite mer tid och resurser. Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida och vill nå så många olika typer av mobilanvändare som möjligt. Det är fördelaktigt om man har ont om utvecklingstid och är van vid webbutveckling. Detta är att föredra om vi vill återanvända kod från webb-gränssnitten. Det kändes helt enkelt mer passande och relevant för detta projekt.
 
+Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut.   
 
-Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut.    
+## Webbgränssnitt för administratör
+En mycket viktig del av alla typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver. I detta fall har administratören flera viktiga funktioner som behöver implementeras.
+
+För att på ett så smärtfritt sätt som möjligt kunna uppnå dessa krav, har vi alltså valt oss att använda ett ramverk som heter React. Detta är ett mycket populärt ramverk (källa) utvecklat av Meta (tidigare Facebook). Ramverket är valt dels pga. gruppmedlemmarnas (utvecklarnas) tidigare erfarenhet av Javascript-ramverk, samt populäriteten av React, vilket förenklar självinlärningen för de medlemmar som inte har erfarenhet av React sedan tidigare.
+
+### Detaljbeskrivning
+Administratören skall ha tillgång till en stor del av datan som åker runt i hela systemet. Detta innefattar data relaterad till bl.a:
+- cyklar och dess positioner samt antal
+- stationer och dess positioner samt antal
+- kunder och dess data
+- karta med automatiskt uppdaterad positionsdata
+
+Dessutom skall man låta administratören hantera kunderna, dvs. radera (blockera) och editera dessa vid behov.
+
+Genom att bygga upp ett backend API som tillåter dessa funktionaliteter, kan vi sedan implementera dessa i React genom ett bibliotek kallat "Axios", vilket är ett alternativ till Javascript's egna fetch API. Valet är endast gjort enligt preferens av utvecklarna.
+
+Vi har valt att dela upp administratrionsgränssnittets olika delar i separata sidor, uppdelade enligt kategori. Detta betyder alltså att administratören på ett enkelt sätt kan navigera sig mellan cyklar, stationer, städer och kunder. (VÄLJA STAD FÖRST, OCH ALL DATA VISAS ENLIGT VALET?).
+
+// Jobbar vidare här
+
+## Webbgränssnitt för kunder
+
+## Applikation för kunder
 
 ## Referenser
 [1] Cykla i Göteborg: Elsparkcyklar, https://goteborg.se/wps/portal/start/gator-vagar-och-torg/cykling-och-cykelvagar/elsparkcyklar
