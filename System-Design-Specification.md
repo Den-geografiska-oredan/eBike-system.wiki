@@ -145,27 +145,37 @@ För att komma fram till en inledande struktur av gränssnitten använder vi oss
 
 ### Autentisering
 
-## Administrativt webbgränssnitt
+// TODO: beskriv hur autentiseringsprocessen fungerar mot backend
 
-En mycket viktig del av alla typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver. I detta fall har administratören flera viktiga funktioner som behöver implementeras.
-
-Administratören skall ha tillgång till en stor del av datan som åker runt i hela systemet. Detta innefattar data relaterad till bl.a:
-- Cyklar och dess positioner samt antal
-- Stationer och dess positioner samt antal
-- Kunder och dess data
-- Karta med konstant uppdaterad positionsdata
-
-Dessutom skall man låta administratören hantera kunderna, dvs. radera (blockera) och editera dessa vid behov.
-
-#### Struktur av administrationsgränssnittet
-
-Vi har valt att dela upp administratrionsgränssnittets olika delar i separata sidor, uppdelade enligt kategori. Detta betyder alltså att administratören på ett enkelt sätt kan navigera sig mellan cyklar, stationer, städer och kunder. (VÄLJA STAD FÖRST, OCH ALL DATA VISAS ENLIGT VALET?).
-
-// Jobbar vidare här
-
-#### User flow
+### User flow
 
 // TODO: beskriv hur användaren flowar genom applikationen 
+
+## Administrativt webbgränssnitt
+
+En mycket viktig del av dessa typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver för att hantera data i applikationen. I detta fall har administratören flera olika typer av funktioner som behöver implementeras.
+
+Dessa innefattar data relaterad till bl.a:
+- Inloggning och behörighet till dess specifika funktionalitet
+- Val av stad/städer vars data man vill se
+- Cyklars positioner samt antal
+- Stationers positioner samt antal
+- Kunders fullständiga information, samt funktionalitet för att editera samt radera
+- Kartor med uppdaterad positionsdata för olika objekt
+
+### Inloggning (Administratör)
+Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, vilken måste matcha den inloggande användaren. Detta betyder att ingen obehörig skall ha möjlighet att få ta del av administratörens funktionalitet.
+
+### Val av stad
+För att hålla gränssnittet organiserat och inte behöva hämta ut stora mängder data i onödan får administratören välja vilken stad den vill hämta data för. Denna data innefattar alla de punkter nämnda ovan, från cyklar till kunder.
+
+### Cyklar & stationer
+Som nämnt ovan använder vi oss av kartbiblioteket Leaflet för att visualisera positioner för cyklar och på en karta. Genom att implementera funktionalitet för att kalla på API'et vart 10:e sekund, får administratören konstant uppdaterad data som skrivs ut på en karta för den valda staden. Detta görs genom att hämta ut objektens koordinater och skriva ut _markers_ på en karta medan den ständigt uppdateras av cykelsimuleringsprogrammet.
+
+### Kundinformation
+Kundernas data hämtas ut genom API'et och skrivs ut i tabeller på sin egna sida. Här finns knappar för varje kund vilket ger möjlighet att editera eller ta bort kundinformation.
+
+// Jobbar vidare här
 
 ## Webbgränssnitt för kunder
 
