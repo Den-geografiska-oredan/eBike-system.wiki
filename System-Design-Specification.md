@@ -4,8 +4,7 @@
 Daniel Andersson,
 Robert Israelsson,
 Robin Granqvist &
-Sofia Herelius
-- Blekinge Tekniska Högskola HT2021
+Sofia Herelius - Blekinge Tekniska Högskola HT2021
 <br/><br/>
 ## Innehållsförteckning
 - [Översikt](#-versikt)
