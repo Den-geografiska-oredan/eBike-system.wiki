@@ -112,25 +112,8 @@ Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida o
 
 Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut.   
 
-## Webbgränssnitt för administratör
-En mycket viktig del av alla typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver. I detta fall har administratören flera viktiga funktioner som behöver implementeras.
-
-För att på ett så smärtfritt sätt som möjligt kunna uppnå dessa krav, har vi alltså valt oss att använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk (källa) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. Ramverket har vi valt dels pga. gruppmedlemmarnas (utvecklarnas) tidigare erfarenhet av Javascriptramverk, samt pga. Reacts populäritet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar självinlärningen för de medlemmar som inte har erfarenhet av ramverket sedan tidigare.
-
-### Detaljbeskrivning
-Administratören skall ha tillgång till en stor del av datan som åker runt i hela systemet. Detta innefattar data relaterad till bl.a:
-- Cyklar och dess positioner samt antal
-- Stationer och dess positioner samt antal
-- Kunder och dess data
-- Karta med konstant uppdaterad positionsdata
-
-Dessutom skall man låta administratören hantera kunderna, dvs. radera (blockera) och editera dessa vid behov.
-
-### Struktur av applikation
-
-Vi har valt att dela upp administratrionsgränssnittets olika delar i separata sidor, uppdelade enligt kategori. Detta betyder alltså att administratören på ett enkelt sätt kan navigera sig mellan cyklar, stationer, städer och kunder. (VÄLJA STAD FÖRST, OCH ALL DATA VISAS ENLIGT VALET?).
-
-// Jobbar vidare här
+## Webbgränssnitt
+TODO: Skriv allmänt om de olika gränssnitten
 
 ### Hämtning av data
 
@@ -142,7 +125,27 @@ Genom att bygga upp ett backend API som tillåter dessa funktionaliteter, kan vi
 
 ### Authentication
 
-### User flow
+### Administrativt webbgränssnitt
+
+En mycket viktig del av alla typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver. I detta fall har administratören flera viktiga funktioner som behöver implementeras.
+
+För att på ett så smärtfritt sätt som möjligt kunna uppnå dessa krav, har vi alltså valt oss att använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk (källa) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. Ramverket har vi valt dels pga. gruppmedlemmarnas (utvecklarnas) tidigare erfarenhet av Javascriptramverk, samt pga. Reacts populäritet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar självinlärningen för de medlemmar som inte har erfarenhet av ramverket sedan tidigare.
+
+Administratören skall ha tillgång till en stor del av datan som åker runt i hela systemet. Detta innefattar data relaterad till bl.a:
+- Cyklar och dess positioner samt antal
+- Stationer och dess positioner samt antal
+- Kunder och dess data
+- Karta med konstant uppdaterad positionsdata
+
+Dessutom skall man låta administratören hantera kunderna, dvs. radera (blockera) och editera dessa vid behov.
+
+#### Struktur av administrationsgränssnittet
+
+Vi har valt att dela upp administratrionsgränssnittets olika delar i separata sidor, uppdelade enligt kategori. Detta betyder alltså att administratören på ett enkelt sätt kan navigera sig mellan cyklar, stationer, städer och kunder. (VÄLJA STAD FÖRST, OCH ALL DATA VISAS ENLIGT VALET?).
+
+// Jobbar vidare här
+
+#### User flow
 
 // TODO: beskriv hur användaren flowar genom applikationen 
 
