@@ -136,7 +136,7 @@ Eftersom data från REST API'et kommer att stå för majoriteten av funktionalit
 
 ### Struktur av gränssnitten
 
-Två av de tre gränssnitten, det administrativa och kundens webbgrässnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren beslutar vilka funktionaliteter den får ta del av. Detta ger oss bl.a. möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten samt design.
+Två av de tre gränssnitten, det administrativa och kundens webbgrässnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren beslutar vilka funktionaliteter den får ta del av. Detta ger oss bl.a. möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten samt förenklar arbetet med att hålla ett konsekvent utseende på gränssnitten.
 
 **// Jobbar vidare här**
 
