@@ -22,12 +22,12 @@ Sofia Herelius - Blekinge Tekniska Högskola HT2021
 Detta är en dokumentation av systemspecifikationer för ett uthyrningssystem av elsparkcyklar i ett antal svenska städer. Syftet med dokumentationer är att ge en tydlig översikt över systemets olika delar samt lösningar på hur utvecklingen av dessa kommer ske.
 
 Systemet innehåller följande delar: 
-- Dokumentbaserad databas i _MongoDB_
-- REST API byggt med PHP-ramverket _Laravel_
-- Program för simulering av cykelaktivitet skrivet i _Python_
-- Administrativt webbgränssnitt byggt med Javascriptramverket _React_
-- Webbgränssnitt för kunder byggt med _React_
-- Kundapplikation byggt med _React_ tillsammans med _Cordova_
+- Dokumentbaserad databas i **MongoDB**
+- REST API byggt i PHP-ramverket **Laravel**
+- Program för simulering av cykelaktivitet skrivet i **Python**
+- Administrativt webbgränssnitt byggt i Javascriptramverket **React.js**
+- Webbgränssnitt för kunder byggt i **React.js**
+- Kundapplikation byggt med **React.js** tillsammans med **Cordova**
 
 Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det har kapacitet för flera tusentals kunder och cyklar.
 
@@ -153,9 +153,8 @@ För att komma fram till en inledande struktur av gränssnitten använder vi oss
 
 ## Administrativt webbgränssnitt
 
-En mycket viktig del av dessa typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver för att hantera data i applikationen. I detta fall har administratören flera olika typer av funktioner som behöver implementeras.
+En mycket viktig del av dessa typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver för att hantera data i applikationen. I detta fall har administratören flera olika typer av funktioner som behöver implementeras:
 
-Dessa innefattar data relaterad till bl.a:
 - Inloggning och behörighet till dess specifika funktionalitet
 - Val av stad/städer vars data man vill se
 - Cyklars positioner samt antal
@@ -182,6 +181,27 @@ TODO: Jobba vidare med detta
 // TODO: beskriv hur gränssnittet ser ut för kunder
 
 ## Applikation för kunder
+
+Förutom det administrativa webbgränssnittet skall även ett för kunder utvecklas. Detta gränssnitt existerar för att kunder skall ha tillgång till följande funktioner:
+
+- Skapa och logga in på konto
+- Se detaljer om sitt konto
+- Se detaljer över resor och kostnader
+- Sköta betalningar för både prepaid-betalningar samt prenumerationer av tjänsten
+
+### Kundregistrering och inloggning
+Denna funktion implementeras på samma sätt som de administrativa autentiseringsmetoderna nämnda ovan. Kunder har tillgång till samma inloggningsformulär som administratören, dock utan att ha den extra administratörstatusen i databasen. Dessutom har de ett registreringsformulär där de kan skapa sina konton på ett smidigt sätt.
+
+### Kontodetaljer
+Alla detaljer som samlas in av kunden existerar i databasen, och kommer därmed hämtas ut i sin egen vy med detaljerna för den inloggade kunden. Den korrekta datan hämtas ut genom att jämföra (TODO: vad kollas?).
+
+### Resedetaljer
+På liknande sätt som detaljerna för kundernas konton, kommer även detaljer över deras sparade resor listas upp i sin egna vy. Här kan de se alla resor som sparats sedan kontot skapades. Detaljerna består av reselängd, cykel ID (?) samt den fullständiga kostnaden för resan, inklusive tillägg eller rabatt beroende på statusen över den parkerade cykeln.
+
+### Betalningar
+Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en s.k. "sandbox", med vilken vi kan simulera betalningar utan att dra pengar "på riktigt" (korrekt?).
+
+// TODO: Beskriv kanske mer i detalj dessa ovan^
 
 // TODO: beskriv hur mobilapplikationen ser ut för kunder
 
