@@ -46,7 +46,7 @@ Det ytligaste lagret, _presentation tier_, är användargränssnitt vars funktio
 - Kund-appen
 
 #### Logic tier
-Det mellersta lagret, _logic tier_, koordinerar systemet genom att flytta och bearbeta data mellan de två omgivande lagren. I detta system består detta lager av ett REST API byggt i PHP-ramverket Laravel, vilket fungerar som en brygga för de omslutande lagrena.
+Det mellersta lagret, _logic tier_, koordinerar systemet genom att flytta och bearbeta data mellan de två omgivande lagren. I detta system består detta lager av ett REST-API byggt i PHP-ramverket Laravel, vilket fungerar som en brygga för de omslutande lagrena.
 
 #### Data tier
 Längst in ligger _data tier_, där all data som används i systemet lagras. I detta systemet består detta lager av en dokumentbaserad databas i MongoDB Atlas.
