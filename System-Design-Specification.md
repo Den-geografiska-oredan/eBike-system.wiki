@@ -163,6 +163,7 @@ TODO: Jobba vidare med detta
 // TODO: beskriv hur gränssnittet ser ut för kunder
 
 ## Applikation för kunder
+// Detta måste ju vara webbgränssnitt för kunder som är beskrivet?
 
 Förutom det administrativa webbgränssnittet skall även ett för kunder utvecklas. Detta gränssnitt existerar för att kunder skall ha tillgång till följande funktioner:
 
