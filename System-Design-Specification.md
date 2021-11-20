@@ -160,11 +160,6 @@ TODO: Jobba vidare med detta
 
 ## Webbgränssnitt för kunder
 
-// TODO: beskriv hur gränssnittet ser ut för kunder
-
-## Applikation för kunder
-// Detta måste ju vara webbgränssnitt för kunder som är beskrivet?
-
 Förutom det administrativa webbgränssnittet skall även ett för kunder utvecklas. Detta gränssnitt existerar för att kunder skall ha tillgång till följande funktioner:
 
 - Skapa och logga in på konto
@@ -187,6 +182,10 @@ Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett v�
 // TODO: Beskriv kanske mer i detalj dessa ovan^
 
 // TODO: beskriv hur mobilapplikationen ser ut för kunder
+
+## Applikation för kunder
+
+// TODO: beskriv hur applikationen för kunden ser ut
 
 ## Val av design
 När vi påbörjade detta projekt och diskuterade hur vi skulle designa vårt system så började vi med att kolla in kraven. Vad behövs göras och vilka kunskaper och erfarenheter kan vi dra nytta av i detta projekt? Vi diskuterade olika tekniker vi har jobbat med tidigare och vilka av dessa som skulle kunna fungera. En skiss tog form som blev grunden till research-arbetet vi påbörjade.
