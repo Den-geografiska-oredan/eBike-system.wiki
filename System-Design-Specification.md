@@ -67,30 +67,11 @@ Varje modul har olika funktioner som skapar mindre delsystem som tillsammans byg
 ## Cykelprogram
 ### Beskrivning
 
-Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutterna som cyklas är framslumpade bland ett antal för-definierade rutter för varje stad. Cyklarna i simlutionen rör sig med en fram-slumpad hastighet på mellan 5 - 20 km/h.
+Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutterna som cyklas är framslumpade bland ett antal för-definierade rutter för varje stad. Cyklarna i simulationen rör sig med en fram-slumpad hastighet på mellan 5 - 20 km/h.
 
 Alla cyklar som simuleras rapporterar sin position en gång per sekund. Detta sker genom anrop till api:et och databasen uppdateras med cyklarnas positioner. De för-definierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklient och mobil applikation.
 
-![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike-overview.png)
-
-### Enkel översikt av systemet
-Programmet består av 3 st huvud delar. Roten i programmet är ”main”, här tas antalet cyklar som ska användas i simulationen emot och en instans skapas av klassen ”BikeController”. Till denna instans skickas en parameter med antalet cyklar.
-
-Klassen BikeController har till uppgift att generera ett antal ”Bike” objekt. Dessa objekt ska initieras med en rutt med punkter som cykeln ska följa. Antal lat/long punkter i denna rutt baseras på en hastighet som cykeln ska följa. Detta gör individuellt för varje cykel. När alla beräkningar är färdiga och alla cyklar är initierade startas simulationen. Detta görs med en loop som uppdaterar cyklarnas position i deras respektive rutter med en sekunds mellanrum.
-
-### Detaljerad översikt
-![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/main.png)
-
-Modulen "main" har till uppgift att ladda den fördefinierade datan som behövs för att köra programmet. Denna datan innehåller bland annat koordinater för de fördefinierade rutterna som cyklarna ska kunna följa. Varje rutt är lagrad med endast "ändpunkter" för delsträckorna i rutten. Varje rutt behöver därför beräknas så att ett antal punkter skapas mellan varje ändpunkt. Intervallet för dessa ändpunkter baseras på den framslumpade farten som cykeln ska hålla. Utöver detta laddas också fördefinierade områden för godkända parkeringsområden in.
-
-Efter att all data är laddad och bekräknad, initieras modulen BikeController med datan.
-  
-
-![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/BikeController.png)
-
-Modulen BikeController har till uppgift att skapa ett givet antal cykel-objekt och initera dessa med slumpmässigt utvalda rutter, baserade på hastighet. Efter att alla cyklarna är initierade så körs de genom att BikeController flyttar fram deras positioner längs respektive cykels planerade rutt. Detta görs med ett intervall på 10 sekunder. För varje iteration kontrolleras också om respektive cykels position ligger inom ett fördefinierat parkeringsområde.
-
-
+![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_simulator.png)
 
 
 ## Webbgränssnitt
