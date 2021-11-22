@@ -71,6 +71,10 @@ Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutt
 
 Alla cyklar som simuleras rapporterar sin position en gång var 30:e sekund. Detta sker genom anrop till api:et som updaterar databasen med cyklarnas positioner. För att efterlikna hur systemet skulle köras i verkligheten körs varje cykel som en separat process, där en kund ser till att flytta på cykeln längs en tänkt rutt och cykeln sedan uppdaterar databasen med information om sin status och var den befinner sig. De för-definierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklient och mobil applikation.
 
+### Arkitektur
+
+Systemet är byggt med konceptet för "Dependency Injection" i åtanke. Tittar man på "main" som är programmets entrypoint ser man att det är här som alla "User" och "Bike" objekt som ska användas i programmet instansieras. Alla rutter som ska användas i "Customer" beräknas i "main" och skickas också med. Tittar vi i klasserna för "Customer" finns där inga motsvarande importer för Bike och User. Dessa "injectas" dvs. skickas med till klassen Customer som sedan använder dem. Systemet implementerar inte "Dependency Injection" fullt ut, men använder det i den utsträckning det känns logiskt. Systemet är också byggt med "Composition over Inherency" principen i åtanke. Detta innebär att istället för att använda arv för att säga att klassen "Customer" är en "User" som kan tyckas naturligt, skickas istället ett "User" objekt med och utgör en del av "Customer" klassen.
+
 ### Flöde i systemet
 
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_sim_system.jpg)
