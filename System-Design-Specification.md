@@ -65,6 +65,7 @@ Varje modul har olika funktioner som skapar mindre delsystem som tillsammans byg
 
 
 ## Cykelprogram
+
 ### Beskrivning
 
 Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutterna som cyklas är framslumpade bland ett antal för-definierade rutter för varje stad. Cyklarna i simulationen rör sig med en fram-slumpad hastighet på mellan 5 - 20 km/h.
@@ -73,7 +74,7 @@ Alla cyklar som simuleras rapporterar sin position en gång var 30:e sekund. Det
 
 ### Arkitektur
 
-Systemet är byggt med konceptet för "Dependency Injection" i åtanke. Tittar man på "main" som är programmets entrypoint ser man att det är här som alla "User" och "Bike" objekt som ska användas i programmet instansieras. Alla rutter som ska användas i "Customer" beräknas i "main" och skickas också med. Tittar vi i klasserna för "Customer" finns där inga motsvarande importer för Bike och User. Dessa "injectas" dvs. skickas med till klassen Customer som sedan använder dem. Systemet implementerar inte "Dependency Injection" fullt ut, men använder det i den utsträckning det känns logiskt. Systemet är också byggt med "Composition over Inherency" principen i åtanke. Detta innebär att istället för att använda arv för att säga att klassen "Customer" är en "User" som kan tyckas naturligt, skickas istället ett "User" objekt med och utgör en del av "Customer" klassen.
+Systemet är byggt med konceptet för "Dependency Injection" (Referens) i åtanke. Tittar man på "main" som är programmets entrypoint ser man att det är här som alla "User" och "Bike" objekt som ska användas i programmet instansieras. Alla rutter som ska användas i "Customer" beräknas i "main" och skickas också med. Tittar vi i klasserna för "Customer" finns där inga motsvarande importer för Bike och User. Dessa "injectas" dvs. skickas med till klassen Customer som sedan använder dem. Systemet implementerar inte "Dependency Injection" fullt ut, men använder det i den utsträckning det känns logiskt. Systemet är också byggt med "Composition over Inherency" principen (Källa) i åtanke. Detta innebär att istället för att använda arv för att säga att klassen "Customer" är en "User" som kan tyckas naturligt, skickas istället ett "User" objekt med och utgör en del av "Customer" klassen.
 
 ### Flöde i systemet
 
@@ -81,7 +82,7 @@ Systemet är byggt med konceptet för "Dependency Injection" i åtanke. Tittar m
 
 Ovan visas ett enklare flödeschema som visualiserar hur programmet körs. Entrypoint till programmet är "main" där cyklar och kunder som finns tillgängliga i databasen hämtas via API:et. När programmet startas måste det önskade antalet kunder som ska simuleras anges som commandline argument.
 
-De rutter som finns tillgängliga finns definierade i filen "routes.json", dessa rutter innehåller endast koordinater som markerar start och slut på de delsträckor som utgör rutten. När programmet startas och "main" initieras görs först en beräkning av varje rutt för varje hastighets intervall mellan 5 - 25. Detta mostsvarar de hastigheter som cyklarna ska hålla. De beräknade rutterna i olika fartintervall sparas tillsammans med vilken stad de tillhör i en "dictionary" variabel i "main" som sedan skickas med och används av övriga delar av systemet.
+De rutter som finns tillgängliga finns definierade i filen "routes.json", dessa rutter innehåller endast koordinater som markerar start och slut på de delsträckor som utgör rutten. När programmet startas och "main" initieras görs först en beräkning av varje rutt för varje hastighets intervall mellan 5 - 25 (Källa ?). Detta mostsvarar de hastigheter som cyklarna ska hålla. De beräknade rutterna i olika fartintervall sparas tillsammans med vilken stad de tillhör i en "dictionary" variabel i "main" som sedan skickas med och används av övriga delar av systemet.
 
 När rutterna är beräknade väljs sedan de önskade antalet användare ut slumpvis bland de användare som finns tillgängliga. När detta är gjort startas en loop som itererar över de utvalda användarna. För varje användare slumpas en cykel från databasen fram från de som finns tillgängliga. När detta är gjort startas en process för varje cykel upp som initierar ett "customer" objekt. Varje customer objekt initieras med den framslumpade användaren och cykeln tillsammans med de beräknade rutterna.
 
