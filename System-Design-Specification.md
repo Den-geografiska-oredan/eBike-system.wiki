@@ -69,9 +69,21 @@ Varje modul har olika funktioner som skapar mindre delsystem som tillsammans byg
 
 Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutterna som cyklas är framslumpade bland ett antal för-definierade rutter för varje stad. Cyklarna i simulationen rör sig med en fram-slumpad hastighet på mellan 5 - 20 km/h.
 
-Alla cyklar som simuleras rapporterar sin position en gång per sekund. Detta sker genom anrop till api:et och databasen uppdateras med cyklarnas positioner. De för-definierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklient och mobil applikation.
+Alla cyklar som simuleras rapporterar sin position en gång var 30:e sekund. Detta sker genom anrop till api:et som updaterar databasen med cyklarnas positioner. För att efterlikna hur systemet skulle köras i verkligheten körs varje cykel som en separat process, där en kund ser till att flytta på cykeln längs en tänkt rutt och cykeln sedan uppdaterar databasen med information om sin status och var den befinner sig. De för-definierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklient och mobil applikation.
+
+### Flöde i systemet
 
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_sim_system.jpg)
+
+Ovan visas ett enklare flödeschema som visualiserar hur programmet körs. Entrypoint till programmet är "main" där cyklar och kunder som finns tillgängliga i databasen hämtas via API:et. När programmet startas måste det önskade antalet kunder som ska simuleras anges som commandline argument.
+
+De rutter som finns tillgängliga finns definierade i filen "routes.json", dessa rutter innehåller endast koordinater som markerar start och slut på de delsträckor som utgör rutten. När programmet startas och "main" initieras görs först en beräkning av varje rutt för varje hastighets intervall mellan 5 - 25. Detta mostsvarar de hastigheter som cyklarna ska hålla. De beräknade rutterna i olika fartintervall sparas tillsammans med vilken stad de tillhör i en "dictionary" variabel i "main" som sedan skickas med och används av övriga delar av systemet.
+
+När rutterna är beräknade väljs sedan de önskade antalet användare ut slumpvis bland de användare som finns tillgängliga. När detta är gjort startas en loop som itererar över de utvalda användarna. För varje användare slumpas en cykel från databasen fram från de som finns tillgängliga. När detta är gjort startas en process för varje cykel upp som initierar ett "customer" objekt. Varje customer objekt initieras med den framslumpade användaren och cykeln tillsammans med de beräknade rutterna.
+
+I varje process som nu skapats körs alltså ett customer objekt. I varje customer slumpas nu en rutt fram från den stad som motsvarar användarens. Denna rutt itereras sedan över för att uppdatera cykelns position längs rutten. Här används en timeout för att styra uppdateringarna till var 10:e sekund. Här startas och stoppas även cykeln och batteristatus kontrolleras för att avgöra om cykeln ska stanna när den befinner sig inom ett parkeringsområde.
+
+Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et och på så sätt uppdatera sina positioner. Detta sker var 30:e sekund. Cykelobjektet innehåller även en funktion för att kontrollera om den befinner sig inom ett parkeringsområde. Denna information behövs för att sedan kunna avgöra korrekt debitering för cykelturen.
 
 
 ## Webbgränssnitt
