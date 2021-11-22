@@ -87,7 +87,7 @@ Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et o
 
 ### API interaktion
 
-![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_sim_endpoints.jpg)
+![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_simulator_endpoints.jpg)
 
 Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med systemets API. I "main" hämtas all data om de användare och de cyklar som finns tillgängliga via endpoints "bike" och "user". I programmet är det endast cykel objekten som skriver till databasen via API:et. Detta sker till "bike" endpointen för att uppdatera cykels position samt till "travel" för att skapa en ny "resa" för en användare där information om cykels start och stop information anges både med tidpunkter och positioner samt information relaterat till vilken användare cyklar vilken cykel.
 
