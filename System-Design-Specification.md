@@ -189,4 +189,6 @@ Trots att systemet är långt från färdigt så har vi tagit de stora och vikti
 
 ## Referenser
 What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https://stackify.com/n-tier-architecture/
+
+Modular design, https://en.wikipedia.org/wiki/Modular_design
 <br/><br/>
