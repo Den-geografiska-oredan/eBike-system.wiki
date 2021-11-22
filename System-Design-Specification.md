@@ -85,6 +85,15 @@ I varje process som nu skapats körs alltså ett customer objekt. I varje custom
 
 Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et och på så sätt uppdatera sina positioner. Detta sker var 30:e sekund. Cykelobjektet innehåller även en funktion för att kontrollera om den befinner sig inom ett parkeringsområde. Denna information behövs för att sedan kunna avgöra korrekt debitering för cykelturen.
 
+### API interaktion
+
+![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_sim_endpoints.jpg)
+
+Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med systemets API. I "main" hämtas all data om de användare och de cyklar som finns tillgängliga via endpoints "bike" och "user". I programmet är det endast cykel objekten som skriver till databasen via API:et. Detta sker till "bike" endpointen för att uppdatera cykels position samt till "travel" för att skapa en ny "resa" för en användare där information om cykels start och stop information anges både med tidpunkter och positioner samt information relaterat till vilken användare cyklar vilken cykel.
+
+
+
+
 
 ## Webbgränssnitt
 
