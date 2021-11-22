@@ -192,7 +192,23 @@ Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett v�
 
 ## Applikation för kunder
 
-// TODO: beskriv hur applikationen för kunden ser ut
+Det sista delsystemet för frontend är kund-applikationen, denna är som redan nämnt ovan tidigare skapad i ramverket React tillsammans med Cordova. Med hjälp av Cordova kan vi skapa en “hybrid app” , alltså en webbsida som exekveras i mobilen som en native app. Vi kan då utnyttja native funktionaliteter i applikationen, som till exempel GPS och kamera. Kundens applikation är en viktig roll i systemet då den gör det möjligt för en användare att faktiskt hyra och åka runt på en elsparkcykel. Kundens webbgränssnitt och kundens app kompletterar varandra och skapar tillsammans den fullständiga kundupplevelsen. Denna applikation har följande funktionaliteter för kunden:
+
+- Kunden kan logga in på och logga ut från sitt konto
+- Kunden får en enkel översikt över sitt konto med den mest väsentliga informationen 
+- Kunden kan se tillgängliga cyklar och hyra en specifik cykel
+- Kunden kan köra cykeln efter att en resa har påbörjats
+- Kunden kan lämna tillbaka cykeln och avsluta resan
+
+### Inloggning
+På samma sätt som i webbgränssnittet kan vi även i appen logga in på ett specifikt kundkonto. I ett inloggningsformulär, som dyker upp när man startar appen, så fyller man i sina uppgifter och loggar in för att sedan få tillgång till appens övriga funktioner. I applikationen kan man däremot inte registrera sig som kund, utan det gör man innan i webbgränssnittet.
+
+### Kontodetaljer
+Även i appen får kunden en översiktlig bild över sitt konto, framför allt angående eventuellt betalnings-saldo då det är viktigt inför de kommande resorna. Om kunden vill byta betalningsmetod gör hen det i webbgränssnittet. Denna informationen finns sparad i databasen och hämtas ut från REST-API:et via den inloggade kundens id.
+
+### Uthyrning av cykel
+Applikationens huvudsakliga syfte är att man kan hyra en cykel, köra den och sedan lämna tillbaka den. Alla cyklar som är tillgängliga för uthyrning på den plats kunden befinner sig hämtas ut från API:et. Genom applikationen kan kunden sedan välja vilken cykel hen vill hyra och initiera en resa. Genom kommunikation med REST-API:et skapas en ny resa kopplad till kundens konto och den valda cykeln, även cykelns tillgänglighet ändras i databasen. Kunden kan se vilka platser som är rekommenderade för parkering och välja att parkera på en sådan plats, annars kan kunden även avsluta resan på en annan plats men då blir kostnaden högre. När kunden har avslutat resan via appen och lämnat tillbaka cykeln så skickas denna informationen till API:et, som uppdaterar resan i databasen och ändrar cykelns tillgänglighet. 
+
 
 ## Val av design
 När vi påbörjade detta projekt och diskuterade hur vi skulle designa vårt system så började vi med att kolla in kraven. Vad behövs göras och vilka kunskaper och erfarenheter kan vi dra nytta av i detta projekt? Vi diskuterade olika tekniker vi har jobbat med tidigare och vilka av dessa som skulle kunna fungera. En skiss tog form som blev grunden till research-arbetet vi påbörjade.
