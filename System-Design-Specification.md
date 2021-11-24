@@ -229,6 +229,16 @@ Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida o
 
 Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut.   
 
+## Backend
+
+### Beskrivning
+Backend är menat att servera data, utgående och inkommande data till/från de interagerande modulerna i systemet. Som spindeln i nätet är backend placerad i mitten av arkitekturen och sköter därför all kommunikation mot databasen åt de olika modulerna. De interagerande modulerna skickar förfrågningar som kan innehålla information i form av json-objekt, det här är en request body. Backend tar emot och hanterar request genom att svara med en statuskod beroende på vilken typ av request som har gjorts och hur det kan eller inte kan hantera förfrågningen. Backend serverar tillsammans med den statuskoden även efterfrågad data. För att möjliggöra kommunikation mot backen finns olika routes till servern som är beroende av vilken typ av data och kommunikation som ska föras med backend. Vilken typ av kommunikation som förs specificeras av de olika modulerna från input av användaren eller funktions drivande del i system modulen. Den här typen av setup skapar ett sk REST API där backend ständigt är i ett väntande läge efter signaler som ska hanteras. Samtlig kommunikation som är av CRUD (Create, Read, Update, Delete) natur där data efterfrågas/skickas på något vis sköter sedan backend mot databasen. Databasen är en dokumentdatabas av typen MongoDB men hanteras av ett sk ORM (Object Relational Mapper). Fördelarna med ett ORM är förenklad och något säkrare kommunikation mot databasen.  
+
+Backend får även andra uppgifter pga positionen i systemet som att validera inkommande data för att motverka datamanipulering, autentisera användare av systemet och länka de olika modulerna samman. Validering sker i olika kontrollers som sköter requests mot de olika routes som existerar. Ett avgörande görs mot relevanta typer av data, längder av data och i formateringen av inkommande data. Anser backend att datat är säkert att hantera kan det sedan lagras i systemets databas.  
+
+Autentiseringen av användare sköts bäst av en teknik vid namnet OAuth som sköts av en extern pålitlig leverantör, exempelvis GitHub eller Google. De här externa leverantörerna har över lång tid en bevisad pålitlighet av säkerhet och kan därför i många fall medföra en bättre användarsäkerhet eftersom användaren är den svaga länken i systemets säkerhet. Användningen av tekniken kan även uppfattas som mer användarvänlig då användaren i sig inte behöver införa mer data än normal inloggning till leverantörens tjänst för en registrering. Övrig nödvändig data som systemet kan behöva hämtas smidigt från leverantören vid registrering i systemet.  
+
+
 ## Referenser
 What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https://stackify.com/n-tier-architecture/
 
