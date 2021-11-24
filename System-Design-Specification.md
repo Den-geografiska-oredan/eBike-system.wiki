@@ -8,15 +8,44 @@ Sofia Herelius - Blekinge Tekniska Högskola HT2021
 <br/><br/>
 ## Innehållsförteckning
 - [Översikt](#-versikt)
-  * [Arkitektur](#arkitektur)
-- [Modulär systemstrukktur](#modul-r-systemstruktur)
+- [Arktitektur](#arktitektur)
+    + [Presentation tier](#presentation-tier)
+    + [Logic tier](#logic-tier)
+    + [Data tier](#data-tier)
+- [Modulär systemstruktur](#modul-r-systemstruktur)
 - [Cykelprogram](#cykelprogram)
   * [Beskrivning](#beskrivning)
-  * [Enkel översikt av systemet](#enkel--versikt-av-systemet)
-  * [Detaljerad översikt](#detaljerad--versikt)
+  * [Arkitektur](#arkitektur)
+  * [Flöde i systemet](#fl-de-i-systemet)
+  * [API interaktion](#api-interaktion)
+- [Webbgränssnitt](#webbgr-nssnitt)
+  * [Kartor](#kartor)
+  * [Hantering av data](#hantering-av-data)
+  * [Struktur av gränssnitten](#struktur-av-gr-nssnitten)
+  * [UI/UX](#ui-ux)
+  * [Autentisering](#autentisering)
+  * [User flow](#user-flow)
+- [Administrativt webbgränssnitt](#administrativt-webbgr-nssnitt)
+  * [Inloggning (Administratör)](#inloggning--administrat-r-)
+  * [Val av stad](#val-av-stad)
+  * [Cyklar & stationer](#cyklar---stationer)
+  * [Kundinformation](#kundinformation)
+- [Webbgränssnitt för kunder](#webbgr-nssnitt-f-r-kunder)
+  * [Kundregistrering och inloggning](#kundregistrering-och-inloggning)
+  * [Kontodetaljer](#kontodetaljer)
+  * [Resedetaljer](#resedetaljer)
+  * [Betalningar](#betalningar)
+- [Applikation för kunder](#applikation-f-r-kunder)
+  * [Inloggning](#inloggning)
+  * [Kontodetaljer](#kontodetaljer-1)
+  * [Uthyrning av cykel](#uthyrning-av-cykel)
+- [Backend](#backend)
+  * [Beskrivning](#beskrivning-1)
+  * [Arkitektur](#arkitektur-1)
 - [Val av design](#val-av-design)
 - [Referenser](#referenser)
-<br/><br/>
+
+<br/>
 
 ## Översikt
 Detta är en dokumentation av systemspecifikationer för ett uthyrningssystem av elsparkcyklar i ett antal svenska städer. Syftet med dokumentationer är att ge en tydlig översikt över systemets olika delar samt lösningar på hur utvecklingen av dessa kommer ske.
@@ -62,6 +91,22 @@ Detta system är uppbyggt av olika delar, eller moduler, alla dessa behövs för
 I systemet har vi tre klient-moduler: admin-gränssnittet, kund-gränssnittet och kund-appen. Vi behöver dessa för att alla funktioner i elsparkcykel-systemet ska användas. I admin-gränssnittet presenteras en översikt av alla cyklar och var de är parkerade, det är här man som användare kan få en sann översikt av systemet. I kund-gränssnittet kan man genom att logga in hantera en specifik kunds användaruppgifter och få en översikt av just den kundens tidigare resor och betalningar. I kund-appen kan användaren initiera en resa och åka runt på en cykel, detta är en viktig modul för att faktiskt kunna utnyttja systemet. Däremot är ingen av dessa nödvändiga individuellt, man skulle enkelt kunna byta ut klienterna och skapa nya moduler med andra ramverk och funktioner baserat på den data och de möjligheter REST-API:et ger. Vi skulle till exempel kunna bygga en stor klient-modul där alla funktionaliteter i systemet används. Då REST-API:et även finns tillgängligt för tredjeparter som kan skapa egna applikationer blir detta extra tydligt. Vi behöver ett REST-API för att kunna förmedla information mellan klienterna och databasen, denna modul är väsentlig i uppbyggnaden av systemet. REST-API:et hanterar förfrågningar från klienterna och ber om att hämta ut, ändra och skapa data i databasen baserat på dessa förfrågningar. REST-API:et hanterar sedan svaret från databasen och skickar vidare det till klienten. När kund-gränssnittet till exempel ska hämta ut kundens tidigare resor så skickas en GET-request, eller förfrågning, med kundens id till REST-API:et. Denna data hämtas då ut från databasen och skickas tillbaka i rätt format till klienten och visas upp i kund-gränssnittet. Databas-modulens roll i systemet är att ha kontakt med REST-API:et och att vänta på förfrågningar. Denna modul och byggsten är kärnan i systemet som skapar innehåll och mening. Om man skulle vilja skapa ett nytt system baserat på datan i databasen skulle man lätt kunna plocka ut databas-modulen och skapa en ny arkitektur med nya byggstenar. 
 
 Varje modul har olika funktioner som skapar mindre delsystem som tillsammans bygger upp det större systemet. En genomgång av varje delsystemen följer nedan. 
+
+## Backend
+
+### Beskrivning
+Backend är menat att servera data, utgående och inkommande data till/från de interagerande modulerna i systemet. Som spindeln i nätet är backend placerad i mitten av arkitekturen och sköter därför all kommunikation mot databasen åt de olika modulerna. De interagerande modulerna skickar förfrågningar som kan innehålla information i form av json-objekt, det här är en request body. Backend tar emot och hanterar request genom att svara med en statuskod beroende på vilken typ av request som har gjorts och hur det kan eller inte kan hantera förfrågningen. Backend serverar tillsammans med den statuskoden även efterfrågad data. För att möjliggöra kommunikation mot backend finns olika routes till servern som är beroende av vilken typ av data och kommunikation som ska föras med backend. Vilken typ av kommunikation som förs specificeras av de olika modulerna från input av användaren eller funktions drivande del i system modulen. Den här typen av setup skapar ett sk REST API där backend ständigt är i ett väntande signaler från systemets andra moduler att agera på.
+
+Databasen i fråga är en MongDB dokumentdatabas som hanteras med kommunikation som är av CRUD (create, read, update, delete) natur. När data efterfrågas/skickas på något vis sköter backend autentisering och validering om det är inkommande data för att sedan utföra CRUD-operationer mot databasen. Databasen hanteras av ett sk ORM (Object Relational Mapper). Fördelarna med ett ORM är förenklad och något säkrare kommunikation mot databasen.
+
+Backend får fler uppgifter pga positionen i systemet, exempelvis som att validera inkommande data för att motverka datamanipulering, autentisera användare av systemet och länka de olika modulerna samman. Validering sker i olika kontrollers som sköter requests mot de olika routes som existerar. Ett avgörande görs mot förväntad relevant data som typer av data, längder av data och i formateringen av data. Anser backend att datat är säkert att hantera kan det sedan lagras i systemets databas.
+
+Autentiseringen av användare sköts bäst av en teknik vid namnet OAuth som sköts av en extern pålitlig leverantör, exempelvis GitHub eller Google. De här externa leverantörerna har över lång tid en bevisad pålitlighet av säkerhet och kan därför i många fall medföra en bättre användarsäkerhet eftersom användaren är den svaga länken i systemets säkerhet. Användningen av tekniken kan även uppfattas som mer användarvänlig då användaren i sig inte behöver införa mer data än normal inloggning till leverantörens tjänst för en registrering. Övrig nödvändig data som systemet kan behöva hämtas smidigt från leverantören vid registrering i systemet.
+
+### Arkitektur
+Tekniken som används är ramverket Laravel pga den efterfrågade PHP miljön och fördelarna som användningen av Laravel medför. Ett modernt ramverk som har lite av ett eget ekosystem uppbyggt runt sig för att hjälpa till med olika tekniker beroende på ändamålet. För autentisering av användare finns inbyggt support i något som heter Laravel Passport som stödjer bla den teknik som vi kommer implementera, OAuth2. För databasens ORM behövs inget extern verktyg då den inbyggda ORM vid namn Eloquent är av god kvalitet och kan hantera mot många olika typer av databaser direkt från start. I vårt fall finns behovet av en plug in av namnet Jenssegers/MongoDB eftersom vi önskar använda dokument databasen MongoDB.
+
+I systemets helhet fungerar backen som ett sk persistence layer, på svenska kan man kalla det för ett abstraktionslager eller isoleringslager där backend sitter som validerare och förmedlare av data till/från databasen mot moduler utanför kärnan. Värdet blir högre säkerhet om implementeringen är korrekt och en mer modulär arkitektur. I längden har en modulär struktur även ekonomiska fördelar då underhåll och vidareutveckling förenklats pga var dels självständighet.
 
 
 ## Cykelprogram
@@ -207,24 +252,6 @@ På samma sätt som i webbgränssnittet kan vi även i appen logga in på ett sp
 
 ### Uthyrning av cykel
 Applikationens huvudsakliga syfte är att man kan hyra en cykel, köra den och sedan lämna tillbaka den. Alla cyklar som är tillgängliga för uthyrning på den plats kunden befinner sig hämtas ut från API:et. Genom applikationen kan kunden sedan välja vilken cykel hen vill hyra och initiera en resa. Genom kommunikation med REST-API:et skapas en ny resa kopplad till kundens konto och den valda cykeln, även cykelns tillgänglighet ändras i databasen. Kunden kan se vilka platser som är rekommenderade för parkering och välja att parkera på en sådan plats, annars kan kunden även avsluta resan på en annan plats men då blir kostnaden högre. När kunden har avslutat resan via appen och lämnat tillbaka cykeln så skickas denna informationen till API:et, som uppdaterar resan i databasen och ändrar cykelns tillgänglighet.   
-
-## Backend
-
-### Beskrivning
-Backend är menat att servera data, utgående och inkommande data till/från de interagerande modulerna i systemet. Som spindeln i nätet är backend placerad i mitten av arkitekturen och sköter därför all kommunikation mot databasen åt de olika modulerna. De interagerande modulerna skickar förfrågningar som kan innehålla information i form av json-objekt, det här är en request body. Backend tar emot och hanterar request genom att svara med en statuskod beroende på vilken typ av request som har gjorts och hur det kan eller inte kan hantera förfrågningen. Backend serverar tillsammans med den statuskoden även efterfrågad data. För att möjliggöra kommunikation mot backend finns olika routes till servern som är beroende av vilken typ av data och kommunikation som ska föras med backend. Vilken typ av kommunikation som förs specificeras av de olika modulerna från input av användaren eller funktions drivande del i system modulen. Den här typen av setup skapar ett sk REST API där backend ständigt är i ett väntande signaler från systemets andra moduler att agera på.
-
-Databasen i fråga är en MongDB dokumentdatabas som hanteras med kommunikation som är av CRUD (create, read, update, delete) natur. När data efterfrågas/skickas på något vis sköter backend autentisering och validering om det är inkommande data för att sedan utföra CRUD-operationer mot databasen. Databasen hanteras av ett sk ORM (Object Relational Mapper). Fördelarna med ett ORM är förenklad och något säkrare kommunikation mot databasen.
-
-Backend får fler uppgifter pga positionen i systemet, exempelvis som att validera inkommande data för att motverka datamanipulering, autentisera användare av systemet och länka de olika modulerna samman. Validering sker i olika kontrollers som sköter requests mot de olika routes som existerar. Ett avgörande görs mot förväntad relevant data som typer av data, längder av data och i formateringen av data. Anser backend att datat är säkert att hantera kan det sedan lagras i systemets databas.
-
-Autentiseringen av användare sköts bäst av en teknik vid namnet OAuth som sköts av en extern pålitlig leverantör, exempelvis GitHub eller Google. De här externa leverantörerna har över lång tid en bevisad pålitlighet av säkerhet och kan därför i många fall medföra en bättre användarsäkerhet eftersom användaren är den svaga länken i systemets säkerhet. Användningen av tekniken kan även uppfattas som mer användarvänlig då användaren i sig inte behöver införa mer data än normal inloggning till leverantörens tjänst för en registrering. Övrig nödvändig data som systemet kan behöva hämtas smidigt från leverantören vid registrering i systemet.
-
-### Arkitektur
-Tekniken som används är ramverket Laravel pga den efterfrågade PHP miljön och fördelarna som användningen av Laravel medför. Ett modernt ramverk som har lite av ett eget ekosystem uppbyggt runt sig för att hjälpa till med olika tekniker beroende på ändamålet. För autentisering av användare finns inbyggt support i något som heter Laravel Passport som stödjer bla den teknik som vi kommer implementera, OAuth2. För databasens ORM behövs inget extern verktyg då den inbyggda ORM vid namn Eloquent är av god kvalitet och kan hantera mot många olika typer av databaser direkt från start. I vårt fall finns behovet av en plug in av namnet Jenssegers/MongoDB eftersom vi önskar använda dokument databasen MongoDB.
-
-I systemets helhet fungerar backen som ett sk persistence layer, på svenska kan man kalla det för ett abstraktionslager eller isoleringslager där backend sitter som validerare och förmedlare av data till/från databasen mot moduler utanför kärnan. Värdet blir högre säkerhet om implementeringen är korrekt och en mer modulär arkitektur. I längden har en modulär struktur även ekonomiska fördelar då underhåll och vidareutveckling förenklats pga var dels självständighet.
-
-
 
 ## Val av design
 När vi påbörjade detta projekt och diskuterade hur vi skulle designa vårt system så började vi med att kolla in kraven. Vad behövs göras och vilka kunskaper och erfarenheter kan vi dra nytta av i detta projekt? Vi diskuterade olika tekniker vi har jobbat med tidigare och vilka av dessa som skulle kunna fungera. En skiss tog form som blev grunden till research-arbetet vi påbörjade.
