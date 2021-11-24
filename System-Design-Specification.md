@@ -45,8 +45,6 @@ Sofia Herelius - Blekinge Tekniska Högskola HT2021
 - [Val av design](#val-av-design)
 - [Referenser](#referenser)
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 <br/>
 
 ## Översikt
