@@ -13,9 +13,12 @@ Sofia Herelius - Blekinge Tekniska Högskola HT2021
     + [Logic tier](#logic-tier)
     + [Data tier](#data-tier)
 - [Modulär systemstruktur](#modul-r-systemstruktur)
-- [Cykelprogram](#cykelprogram)
+- [Backend](#backend)
   * [Beskrivning](#beskrivning)
   * [Arkitektur](#arkitektur)
+- [Cykelprogram](#cykelprogram)
+  * [Beskrivning](#beskrivning-1)
+  * [Arkitektur](#arkitektur-1)
   * [Flöde i systemet](#fl-de-i-systemet)
   * [API interaktion](#api-interaktion)
 - [Webbgränssnitt](#webbgr-nssnitt)
@@ -39,11 +42,10 @@ Sofia Herelius - Blekinge Tekniska Högskola HT2021
   * [Inloggning](#inloggning)
   * [Kontodetaljer](#kontodetaljer-1)
   * [Uthyrning av cykel](#uthyrning-av-cykel)
-- [Backend](#backend)
-  * [Beskrivning](#beskrivning-1)
-  * [Arkitektur](#arkitektur-1)
 - [Val av design](#val-av-design)
 - [Referenser](#referenser)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 <br/>
 
