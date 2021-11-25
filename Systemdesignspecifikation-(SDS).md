@@ -267,9 +267,9 @@ Altvater, A 2017, _What is N-Tier Architecture? How It Works, Examples, Tutorial
 
 _Modular Design_ 2021, Wikipedia, Hämtad 9 November 2021, <https://en.wikipedia.org/wiki/Modular_design>
 
-Richards M. 2015, _Software architecture patterns_, Hämtad 11 November 2021, <https://www.oreilly.com/content/software-architecture-patterns>
+Richards, M 2015, _Software architecture patterns_, Hämtad 11 November 2021, <https://www.oreilly.com/content/software-architecture-patterns>
 
 [persistence-layer]: https://www.oreilly.com/content/software-architecture-patterns/
 
-_Front-end frameworks popularity - Github_ Uppdaterad 2021, Hämtad 15 November 2021, <https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190>
+_Front-end frameworks popularity_ Uppdaterad 2021, Github, Hämtad 15 November 2021, <https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190>
 <br/><br/>
