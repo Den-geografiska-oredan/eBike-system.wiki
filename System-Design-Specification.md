@@ -142,6 +142,7 @@ Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et o
 Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med systemets API. I "main" hämtas all data om de användare och de cyklar som finns tillgängliga via endpoints "bike" och "user". I programmet är det endast cykel objekten som skriver till databasen via API:et. Detta sker till "bike" endpointen för att uppdatera cykels position samt till "travel" för att skapa en ny "resa" för en användare där information om cykels start och stop information anges både med tidpunkter och positioner samt information relaterat till vilken användare cyklar vilken cykel.
 
 
+
 ## Webbgränssnitt
 
 Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Som tidigare nämnt så finns det tre olika gränssnitt i detta system:
@@ -162,7 +163,7 @@ I detta system är det viktigt att kunna visualisera positioner för både cykla
 
 ### Hantering av data
 
-Eftersom REST API'et kommer att stå för majoriteten av den dynamiska funktionaliteten i applikationerna behöver vi kunna hämta och skicka data genom det på ett så smidigt sätt som möjligt. Därav har vi valt att använda oss av paketet _Axios_ istället för Javascript's egna fetch API. Valet är gjort enligt utvecklarnas preferenser.
+Eftersom REST-API:et kommer att stå för majoriteten av den dynamiska funktionaliteten i applikationerna behöver vi kunna hämta och skicka data genom det på ett så smidigt sätt som möjligt. Därav har vi valt att använda oss av paketet _Axios_ istället för Javascript's egna fetch API. Valet är gjort enligt utvecklarnas preferenser.
 
 ### Struktur av gränssnitten
 
@@ -218,7 +219,6 @@ På liknande sätt som detaljerna för kundernas konton, kommer även detaljer �
 
 ### Betalningar
 Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
-
 
 
 ## Applikation för kunder
