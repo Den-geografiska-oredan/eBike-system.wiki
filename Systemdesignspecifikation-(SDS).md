@@ -42,7 +42,6 @@ Daniel Andersson, Robert Israelsson, Robin Granqvist & Sofia Herelius, **Bleking
   * [Uthyrning av cykel](#uthyrning-av-cykel)
 - [Val av design](#val-av-design)
 - [Referenser](#referenser)
-<br/>
 
 ## Översikt
 Detta är en dokumentation av systemspecifikationer för ett uthyrningssystem av elsparkcyklar i ett antal svenska städer. Syftet med dokumentationer är att ge en tydlig översikt över systemets olika delar samt lösningar på hur utvecklingen av dessa kommer ske.
