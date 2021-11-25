@@ -3,7 +3,7 @@
 ![Girl Riding Scooter](https://github.com/DMoest/eBike-system/blob/master/images/Girl_Riding_Scooter.jpg)
 
 ### Författare 
-Daniel Andersson, Robert Israelsson, Robin Granqvist & Sofia Herelius
+Daniel Andersson, Robert Israelsson, Robin Granqvist & Sofia Herelius, **Blekinge Tekniska Högskola 2021**
 
 ## Innehållsförteckning
 
