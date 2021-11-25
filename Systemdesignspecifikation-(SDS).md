@@ -271,5 +271,5 @@ Richards M. 2015, _Software architecture patterns_, Hämtad 11 November 2021, <h
 
 [persistence-layer]: https://www.oreilly.com/content/software-architecture-patterns/
 
-_Front-end frameworks popularity - Github_ 2019, Hämtad 15 November 2021, <https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190>
+_Front-end frameworks popularity - Github_ Uppdaterad 2021, Hämtad 15 November 2021, <https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190>
 <br/><br/>
