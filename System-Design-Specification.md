@@ -150,7 +150,10 @@ Systemets tre olika webbgränssnitt är skapade för att användarna skall ha m�
 - Kundapplikation (React.js, Cordova)
 
 ![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__cities.png?raw=true)
+Skiss över val av stad för Administrationsgränssnittet
+
 ![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__bikes.png?raw=true)
+Skiss över tabell för cyklar i Administrationsgränssnittet
 
 För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk **(källa)** utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
 
