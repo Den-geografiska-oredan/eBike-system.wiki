@@ -141,21 +141,19 @@ Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et o
 
 Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med systemets API. I "main" hämtas all data om de användare och de cyklar som finns tillgängliga via endpoints "bike" och "user". I programmet är det endast cykel objekten som skriver till databasen via API:et. Detta sker till "bike" endpointen för att uppdatera cykels position samt till "travel" för att skapa en ny "resa" för en användare där information om cykels start och stop information anges både med tidpunkter och positioner samt information relaterat till vilken användare cyklar vilken cykel.
 
-
-
 ## Webbgränssnitt
 
-Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Som tidigare nämnt så finns det tre olika gränssnitt i detta system:
+Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Följande tre olika gränssnitt finns i detta system:
 
 - Administrativt gränssnitt (React.js, Web)
 - Kundgränssnitt (React.js, Web)
 - Kundapplikation (React.js, Cordova)
 
-För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
+För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React.js. Detta är ett mycket populärt ramverk (Github, 2019) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
 
 Ramverket har vi valt delvis på grund av utvecklarnas tidigare erfarenhet av Javascriptbaserade ramverk, och delvis på grund av Reacts popularitet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar inlärningen för de medlemmar som inte har tidigare erfarenhet av ramverket.
 
-De tre nämnda gränssnitten kommer att beskrivas i detalj lite senare i rapporten, men innan dess kommer vi att gå igenom några lösningar på funktionalitet som krävs för att uppnå kraven i kravspecifikationen. Vilka är gemensamma för två eller alla tre olika gränssnitt.
+De tre nämnda gränssnitten kommer att beskrivas i detalj lite senare i rapporten, men innan dess kommer vi att gå igenom några lösningar på funktionalitet som krävs för att uppnå kraven i kravspecifikationen, vilka är gemensamma för två eller alla tre olika gränssnitt.
 
 ### Kartor
 
@@ -163,7 +161,7 @@ I detta system är det viktigt att kunna visualisera positioner för både cykla
 
 ### Hantering av data
 
-Eftersom REST-API:et kommer att stå för majoriteten av den dynamiska funktionaliteten i applikationerna behöver vi kunna hämta och skicka data genom det på ett så smidigt sätt som möjligt. Därav har vi valt att använda oss av paketet _Axios_ istället för Javascript's egna fetch API. Valet är gjort enligt utvecklarnas preferenser.
+Eftersom REST-API:et kommer att stå för majoriteten av den dynamiska funktionaliteten i applikationerna behöver vi kunna hämta och skicka data genom det på ett så smidigt sätt som möjligt. Därav har vi valt att använda oss av paketet _Axios_ istället för Javascript's egna fetch-funktionalitet. Valet är gjort enligt utvecklarnas preferenser.
 
 ### Struktur av gränssnitten
 
