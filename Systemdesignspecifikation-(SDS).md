@@ -147,7 +147,7 @@ Systemets tre olika webbgränssnitt är skapade för att användarna skall ha m�
 - Kundgränssnitt (React.js, Web)
 - Kundapplikation (React.js, Cordova)
 
-För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React.js. Detta är ett mycket populärt ramverk (Github, 2019) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
+För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React.js. Detta är ett mycket populärt ramverk (Github, 2021) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
 
 Ramverket har vi valt delvis på grund av utvecklarnas tidigare erfarenhet av Javascriptbaserade ramverk, och delvis på grund av Reacts popularitet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar inlärningen för de medlemmar som inte har tidigare erfarenhet av ramverket.
 
