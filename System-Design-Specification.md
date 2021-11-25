@@ -72,6 +72,7 @@ På bilden nedan kan man se två visualiseringar av hur de olika delarna i dessa
 <br/><br/>
 
 ![Översikt av systemet](https://github.com/DMoest/eBike-system/blob/master/images/översikt.png)
+
 Översikt över systemets arkitektur
 
 ## Modulär systemstruktur
@@ -109,6 +110,7 @@ Systemet är byggt med konceptet för "Dependency Injection" (Referens) i åtank
 ### Flöde i systemet
  
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_sim_system.jpg)
+
 Flödesschema över cykelsimulationsprogrammet
  
 Ovan visas ett enklare flödesschema som visualiserar hur programmet körs. Entrypoint till programmet är "main" där de cyklar och kunder som finns tillgängliga i databasen hämtas via API:et. När programmet startas måste det önskade antalet kunder som ska simuleras anges som commandline argument.
@@ -123,6 +125,7 @@ Varje cykelobjekt innehåller funktionalitet för att göra anrop till API:et oc
 ### API-interaktion
  
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_simulator_endpoints.jpg)
+
 Visualisering över cykelprogrammets interaktion med API'et
  
 Ovan kan man se en enkel visualisering på hur cykelprogrammet interagerar med systemets API. I "main" hämtas all data ut om de användare och de cyklar som finns tillgängliga via endpointsen "bike" och "user". I programmet är det endast cykelobjekten som skriver till databasen via API:et. Detta sker till "bike"-endpointen för att uppdatera cykelns position samt till "travel" för att skapa en ny "resa" för en användare där information om cykelns start- och stop-information anges både med tidpunkter och positioner, samt information relaterat till vilken användare som cyklar på vilken cykel.
