@@ -106,7 +106,7 @@ Autentiseringen av användare sköts bäst av en teknik vid namn OAuth som sköt
 ### Arkitektur
 Tekniken som används är ramverket Laravel, eftersom det efterfrågade språket är PHP och miljön och fördelarna som användningen av Laravel medför. Laravel är ett modernt ramverk som har lite av ett eget ekosystem uppbyggt runt sig för att hjälpa till med olika tekniker beroende på ändamålet. För autentisering av användare finns inbyggt support i något som heter Laravel Passport som stödjer bland annat den teknik som vi kommer implementera, OAuth2. För databasens ORM behövs inget extern verktyg då den inbyggda ORM vid namn Eloquent är av god kvalitet och kan hantera mot många olika typer av databaser direkt från start. I vårt fall finns behovet av en plug in av namnet Jenssegers/MongoDB eftersom vi önskar använda dokument-databasen MongoDB.
 
-I systemets helhet fungerar backend som ett så kallat persistence layer[^1], på svenska kan man kalla det för ett abstraktionslager eller isoleringslager där backend sitter som validerare och förmedlare av data till och från databasen mot moduler utanför kärnan. Värdet blir högre säkerhet om implementeringen är korrekt och en mer modulär arkitektur. I längden har en modulär struktur även ekonomiska fördelar, eftersom underhåll och vidareutveckling förenklas av varje dels självständighet.
+I systemets helhet fungerar backend som ett så kallat (persistence layer, [persistence layer]: ), på svenska kan man kalla det för ett abstraktionslager eller isoleringslager där backend sitter som validerare och förmedlare av data till och från databasen mot moduler utanför kärnan. Värdet blir högre säkerhet om implementeringen är korrekt och en mer modulär arkitektur. I längden har en modulär struktur även ekonomiska fördelar, eftersom underhåll och vidareutveckling förenklas av varje dels självständighet.
 
 
 ## Cykelprogram
@@ -264,7 +264,7 @@ Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida o
 Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut. 
 
 ## Referenser
-Software architecture, https://www.oreilly.com/content/software-architecture-patterns/
+[persistence layer] Software architecture, https://www.oreilly.com/content/software-architecture-patterns/
 
 What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https://stackify.com/n-tier-architecture/
 
