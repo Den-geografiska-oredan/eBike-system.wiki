@@ -264,6 +264,7 @@ Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida o
 Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut. 
 
 ## Referenser
+Software architecture,
 [persistence-layer]: https://www.oreilly.com/content/software-architecture-patterns/
 
 What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https://stackify.com/n-tier-architecture/
