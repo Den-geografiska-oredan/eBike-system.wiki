@@ -8,7 +8,7 @@ Daniel Andersson, Robert Israelsson, Robin Granqvist & Sofia Herelius, **Bleking
 ## Innehållsförteckning
 
 - [Översikt](#-versikt)
-- [Arktitektur](#arktitektur)
+- [Arkitektur](#arkitektur)
     + [Presentation tier](#presentation-tier)
     + [Logic tier](#logic-tier)
     + [Data tier](#data-tier)
@@ -57,7 +57,7 @@ Systemet innehåller följande delar:
 
 Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det har kapacitet för flera tusentals kunder och cyklar.
 
-## Arktitektur
+## Arkitektur
 EBike-systemets arkitektur påminner om _N-tier_-arkitektur (även kallad _Multi-tier_-arkitektur), vilket innebär att systemet är byggt i olika lager/nivåer (Altvater 2017). Man brukar framför allt prata om dessa tre olika lager: 
 - Presentation tier
 - Logic tier 
