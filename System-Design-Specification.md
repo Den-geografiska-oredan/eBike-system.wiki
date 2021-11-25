@@ -144,24 +144,23 @@ Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med sys
 
 
 
-
 ## Webbgränssnitt
 
-Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Som tidigare nämnt finns det tre olika gränssnitt i detta system:
+Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Som tidigare nämnt så finns det tre olika gränssnitt i detta system:
 
 - Administrativt gränssnitt (React.js, Web)
 - Kundgränssnitt (React.js, Web)
 - Kundapplikation (React.js, Cordova)
 
-För att på ett så smärtfritt sätt som möjligt kunna uppnå de utsatta kraven för applikationens gränssnitt, har vi alltså valt oss att främst använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk **(källa)** utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
+För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk **(källa)** utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
 
-Ramverket har vi valt dels pga. utvecklarnas tidigare erfarenhet av Javascriptbaserade ramverk, samt pga. Reacts populäritet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar självinlärningen för de medlemmar som inte har tidigare erfarenhet av ramverket.
+Ramverket har vi valt delvis på grund av utvecklarnas tidigare erfarenhet av Javascriptbaserade ramverk, och delvis på grund av Reacts popularitet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar inlärningen för de medlemmar som inte har tidigare erfarenhet av ramverket.
 
-De tre nämnda gränssnitten kommer att beskrivas i detalj lite senare i rapporten, men innan dess kommer vi gå igenom några lösningar på funktionalitet som krävs för att uppnå kraven i kravspecifikationen, vilka är gemensamma för två eller alla olika gränssnitten.
+De tre nämnda gränssnitten kommer att beskrivas i detalj lite senare i rapporten, men innan dess kommer vi att gå igenom några lösningar på funktionalitet som krävs för att uppnå kraven i kravspecifikationen. Vilka är gemensamma för två eller alla tre olika gränssnitt.
 
 ### Kartor
 
-I detta system är det viktigt att kunna visualisera positioner för både cyklar, stationer och parkeringsplatser. En självklar lösning på detta är att använda sig av kartor, vilket vi valt att göra genom användning av paketet _Leaflet_. Eftersom detta paket är relativt välkänt har ett React-optimerad variant vid namn _React-Leaflet_ skapats. Detta paket förenklar användningen genom att bryta ut orginalfunktionaliteten av Leaflet i komponenter för t.ex. kartan, markers och informationsrutor.
+I detta system är det viktigt att kunna visualisera positioner för både cyklar, stationer och parkeringsplatser. En självklar lösning på detta är att använda sig av kartor, vilket vi valt att göra genom användning av paketet _Leaflet_. Vi valde detta paket eftersom det är relativt välkänt och har en React-optimerad variant vid namn _React-Leaflet_. Detta paket förenklar användningen genom att bryta ut orginalfunktionaliteten av Leaflet i komponenter för till exempel kartan, markers och informationsrutor.
 
 ### Hantering av data
 
@@ -169,13 +168,14 @@ Eftersom REST API'et kommer att stå för majoriteten av den dynamiska funktiona
 
 ### Struktur av gränssnitten
 
-Två av de tre gränssnitten, det administrativa och kundens webbgrässnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren beslutar vilka funktionaliteter den får ta del av. Detta ger oss bl.a. möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten samt förenklar arbetet med att hålla ett konsekvent utseende på gränssnitten.
+Två av de tre gränssnitten, det administrativa och kundens webbgränssnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta så har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren avgör vilka funktionaliteter den får ta del av. Detta ger oss bland annat möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten, samt förenklar arbetet med att hålla ett konsekvent utseende på gränssnitten.
 
 Det tredje gränssnittet, kundapplikationen, kommer även den utvecklas i React.js. Dock kommer denna byggas ut till en mobilapp genom Cordova, samt innehålla mer specifik funktionalitet, vilket ger oss anledning till att bygga upp denna från grunden istället.
 
 ### UI/UX
 
 För att komma fram till en inledande struktur av gränssnitten använder vi oss av bl.a. Adobe XD för att på ett snabbt sätt kunna utveckla wireframes för de olika sidorna, komponenter, struktur och flöden för användare. Dessa kan vi sedan fortsätta utveckla och förbättra visuellt, för att sedan implementera uppdateringarna i kod.
+
 
 ### Autentisering
 
