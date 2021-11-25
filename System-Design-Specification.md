@@ -140,7 +140,6 @@ Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et o
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_simulator_endpoints.jpg)
 
 Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med systemets API. I "main" hämtas all data om de användare och de cyklar som finns tillgängliga via endpoints "bike" och "user". I programmet är det endast cykel objekten som skriver till databasen via API:et. Detta sker till "bike" endpointen för att uppdatera cykels position samt till "travel" för att skapa en ny "resa" för en användare där information om cykels start och stop information anges både med tidpunkter och positioner samt information relaterat till vilken användare cyklar vilken cykel.
-
 ## Webbgränssnitt
 
 Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Som tidigare nämnt så finns det tre olika gränssnitt i detta system:
@@ -148,12 +147,6 @@ Systemets tre olika webbgränssnitt är skapade för att användarna skall ha m�
 - Administrativt gränssnitt (React.js, Web)
 - Kundgränssnitt (React.js, Web)
 - Kundapplikation (React.js, Cordova)
-
-![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__cities.png?raw=true)
-Skiss över val av stad för Administrationsgränssnittet
-
-![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__bikes.png?raw=true)
-Skiss över tabell för cyklar i Administrationsgränssnittet
 
 För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk **(källa)** utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
 
@@ -191,16 +184,39 @@ En mycket viktig del av dessa typer av webbapplikationer är att på ett så smi
 - Kartor med uppdaterad positionsdata för olika objekt
 
 ### Inloggning (Administratör)
-Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, vilken måste matcha den inloggande användaren. Detta betyder att ingen obehörig skall ha möjlighet att få ta del av administratörens funktionalitet. Datan skickas på ett säkrat sätt genom ett formulär till API'et, och autentiseras m.h.a. oAuth.
+Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, som måste matcha den inloggade användaren. Detta betyder att ingen obehörig ska ha möjlighet att få ta del av administratörens funktionalitet. Datan skickas på ett säkert sätt genom ett formulär till API:et, och autentiseras med hjälp av oAuth.
 
 ### Val av stad
-För att hålla gränssnittet organiserat, och inte behöva hämta ut stora mängder data i onödan, får administratören välja vilken stad den vill hämta ut data för. Denna data innefattar alla de punkter nämnda ovan, dvs. cyklar, stationer och kunder.
+För att hålla gränssnittet organiserat, och inte behöva hämta ut stora mängder data i onödan, får administratören välja vilken stad den vill hämta ut data för. Denna data innefattar alla de punkter nämnda ovan, det vill säga cyklar, stationer och kunder.
 
 ### Cyklar & stationer
-Som nämnt ovan använder vi oss av kartbiblioteket Leaflet för att visualisera positioner för cyklar och på en karta. Genom att implementera funktionalitet för att kalla på API'et vart 10:e sekund, får administratören konstant uppdaterad data som skrivs ut på en karta för den valda staden. Detta görs genom att hämta ut objektens koordinater och skriva ut _markers_ på en karta medan den ständigt uppdateras av cykelsimuleringsprogrammet.
+Som nämnt ovan använder vi oss av kartbiblioteket Leaflet för att visualisera positioner för cyklar på en karta. Genom att implementera funktionalitet för att kalla på API:et var 10:e sekund, får administratören konstant uppdaterad data som skrivs ut på en karta för den valda staden. Detta görs genom att hämta ut objektens koordinater och skriva ut _markers_ på en karta medan den ständigt uppdateras av cykelsimuleringsprogrammet.
 
 ### Kundinformation
-Kundernas data hämtas ut genom API'et och skrivs ut i tabeller på sin egna sida. Här finns knappar för varje kund vilket ger möjlighet att editera eller ta bort kundinformation. Informationen skickas sedan genom API'et för att registreras och uppdateras i databasen.
+Kundernas data hämtas ut genom API:et och skrivs ut i tabeller på sin egna sida. Här finns knappar för varje kund vilket ger möjlighet att redigera eller ta bort kundinformation. Informationen skickas sedan genom API:et för att registreras och uppdateras i databasen.
+
+
+## Webbgränssnitt för kunder
+
+Förutom det administrativa webbgränssnittet så ska även ett för kunder utvecklas. Detta gränssnitt existerar för att kunder skall ha tillgång till följande funktioner:
+
+- Skapa och logga in på konto
+- Se detaljer om sitt konto
+- Se detaljer över resor och kostnader
+- Sköta betalningar för både prepaid-betalningar samt prenumerationer av tjänsten
+
+### Kundregistrering och inloggning
+Denna funktion implementeras på samma sätt som de administrativa autentiseringsmetoderna nämnda ovan. Kunder har tillgång till samma inloggningsformulär som administratören, dock utan att ha den extra administratörstatusen i databasen. Dessutom har de ett registreringsformulär där de kan skapa sina konton på ett smidigt sätt.
+
+### Kontodetaljer
+Alla detaljer som samlas in av kunden existerar i databasen, och kommer därmed hämtas ut i sin egen vy med detaljerna för den inloggade kunden. Den korrekta datan hämtas ut genom att skicka med kundens id i förfrågan till API:et.
+
+### Resedetaljer
+På liknande sätt som detaljerna för kundernas konton, kommer även detaljer över deras sparade resor listas upp i sin egna vy. Här kan de se alla resor som sparats sedan kontot skapades. Detaljerna består av reslängd, cykel-id samt den fullständiga kostnaden för resan, inklusive tillägg eller rabatt beroende på statusen över den parkerade cykeln.
+
+### Betalningar
+Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
+ bort kundinformation. Informationen skickas sedan genom API'et för att registreras och uppdateras i databasen.
 
 ## Webbgränssnitt för kunder
 
