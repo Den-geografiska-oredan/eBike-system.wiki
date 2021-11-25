@@ -73,7 +73,7 @@ På bilden nedan kan man se två visualiseringar av hur de olika delarna i dessa
 
 ![Översikt av systemet](https://github.com/DMoest/eBike-system/blob/master/images/översikt.png)
 
-Översikt över systemets arkitektur
+_Översikt över systemets arkitektur_
 
 ## Modulär systemstruktur
 Detta system är uppbyggt av olika delar, eller moduler, alla dessa behövs för att vårt system ska nå sin fulla kapacitet. Dessa moduler består av klienter, ett API och en databas. För att vi ska kunna testköra systemet och visa dess olika funktionaliteter behövs även ett program som gör detta möjligt. Beroende på vad vi vill testa kan detta program ändras om och bytas ut. Eftersom detta system är byggt för att kunna köra och hantera elsparkcyklar i olika städer behövs ett cykelprogram som gör det möjligt att styra och köra cyklarna.
@@ -111,7 +111,7 @@ Systemet är byggt med konceptet för "Dependency Injection" (Referens) i åtank
  
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_sim_system.jpg)
 
-Flödesschema över cykelsimulationsprogrammet
+_Flödesschema över cykelsimulationsprogrammet_
  
 Ovan visas ett enklare flödesschema som visualiserar hur programmet körs. Entrypoint till programmet är "main" där de cyklar och kunder som finns tillgängliga i databasen hämtas via API:et. När programmet startas måste det önskade antalet kunder som ska simuleras anges som commandline argument.
  
@@ -126,7 +126,7 @@ Varje cykelobjekt innehåller funktionalitet för att göra anrop till API:et oc
  
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_simulator_endpoints.jpg)
 
-Visualisering över cykelprogrammets interaktion med API'et
+_Visualisering över cykelprogrammets interaktion med API'et_
  
 Ovan kan man se en enkel visualisering på hur cykelprogrammet interagerar med systemets API. I "main" hämtas all data ut om de användare och de cyklar som finns tillgängliga via endpointsen "bike" och "user". I programmet är det endast cykelobjekten som skriver till databasen via API:et. Detta sker till "bike"-endpointen för att uppdatera cykelns position samt till "travel" för att skapa en ny "resa" för en användare där information om cykelns start- och stop-information anges både med tidpunkter och positioner, samt information relaterat till vilken användare som cyklar på vilken cykel.
 
@@ -163,7 +163,7 @@ Det tredje gränssnittet, kundapplikationen, kommer även den utvecklas i React.
 För att komma fram till en inledande struktur av gränssnitten använder vi oss av bl.a. Adobe XD för att på ett snabbt sätt kunna utveckla wireframes för de olika sidorna, komponenter, struktur och flöden för användare. Dessa kan vi sedan fortsätta utveckla och förbättra visuellt, för att sedan implementera uppdateringarna i kod.
 
 ![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__cities.png?raw=true)
-Skiss för val av stad i administrationsgränssnittet
+_Skiss för val av stad i administrationsgränssnittet_
 
 ## Administrativt webbgränssnitt
 
@@ -177,7 +177,7 @@ En mycket viktig del av dessa typer av webbapplikationer är att på ett så smi
 - Kartor med uppdaterad positionsdata för olika objekt
 
 ![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__bikes.png?raw=true)
-Skiss för cykeltabell för administrationsgränssnittet
+_Skiss för cykeltabell för administrationsgränssnittet_
 
 ### Inloggning (Administratör)
 Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, som måste matcha den inloggade användaren. Detta betyder att ingen obehörig ska ha möjlighet att få ta del av administratörens funktionalitet. Datan skickas på ett säkert sätt genom ett formulär till API:et, och autentiseras med hjälp av OAuth.
