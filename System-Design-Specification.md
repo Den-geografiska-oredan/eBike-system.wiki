@@ -174,7 +174,7 @@ En mycket viktig del av dessa typer av webbapplikationer är att på ett så smi
 Skiss för cykeltabell för administrationsgränssnittet
 
 ### Inloggning (Administratör)
-Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, som måste matcha den inloggade användaren. Detta betyder att ingen obehörig ska ha möjlighet att få ta del av administratörens funktionalitet. Datan skickas på ett säkert sätt genom ett formulär till API:et, och autentiseras med hjälp av oAuth.
+Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, som måste matcha den inloggade användaren. Detta betyder att ingen obehörig ska ha möjlighet att få ta del av administratörens funktionalitet. Datan skickas på ett säkert sätt genom ett formulär till API:et, och autentiseras med hjälp av OAuth.
 
 ### Val av stad
 För att hålla gränssnittet organiserat, och inte behöva hämta ut stora mängder data i onödan, får administratören välja vilken stad den vill hämta ut data för. Denna data innefattar alla de punkter nämnda ovan, det vill säga cyklar, stationer och kunder.
