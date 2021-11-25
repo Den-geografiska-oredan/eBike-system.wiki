@@ -268,5 +268,5 @@ What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https:
 
 Modular design, https://en.wikipedia.org/wiki/Modular_design
 
-Popular Javascript Frameworks, Github 2019 (https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190)
+Popularity of Javascript Frameworks, Github 2019 (https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190)
 <br/><br/>
