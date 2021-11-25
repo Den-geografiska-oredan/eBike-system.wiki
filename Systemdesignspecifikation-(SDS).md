@@ -267,9 +267,9 @@ Altvater, A 2017, _What is N-Tier Architecture? How It Works, Examples, Tutorial
 
 _Modular Design_ 2021, Wikipedia, Hämtad 9 November 2021, <https://en.wikipedia.org/wiki/Modular_design>
 
-Software architecture, https://www.oreilly.com/content/software-architecture-patterns/  
+Richards M. 2015, Oreilly, Hämtad 11 November 2021, <https://www.oreilly.com/content/software-architecture-patterns>
 
 [persistence-layer]: https://www.oreilly.com/content/software-architecture-patterns/
 
-Popularity of Javascript Frameworks, Github 2019, https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190
+_Popularity of Javascript Frameworks - Github_ 2019, <https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190>
 <br/><br/>
