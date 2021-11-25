@@ -222,7 +222,7 @@ Alla detaljer som samlas in av kunden existerar i databasen, och kommer därmed 
 På liknande sätt som detaljerna för kundernas konton, kommer även detaljer över deras sparade resor listas upp i sin egna vy. Här kan de se alla resor som sparats sedan kontot skapades. Detaljerna består av reslängd, cykel-id samt den fullständiga kostnaden för resan, inklusive tillägg eller rabatt beroende på statusen över den parkerade cykeln.
 
 ### Betalningar
-Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
+Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
 
 
 ## Applikation för kunder
@@ -264,6 +264,8 @@ Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida o
 Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut. 
 
 ## Referenser
+Software architecture, https://www.oreilly.com/content/software-architecture-patterns/
+
 What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https://stackify.com/n-tier-architecture/
 
 Modular design, https://en.wikipedia.org/wiki/Modular_design
