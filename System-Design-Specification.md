@@ -176,15 +176,6 @@ Det tredje gränssnittet, kundapplikationen, kommer även den utvecklas i React.
 
 För att komma fram till en inledande struktur av gränssnitten använder vi oss av bl.a. Adobe XD för att på ett snabbt sätt kunna utveckla wireframes för de olika sidorna, komponenter, struktur och flöden för användare. Dessa kan vi sedan fortsätta utveckla och förbättra visuellt, för att sedan implementera uppdateringarna i kod.
 
-
-### Autentisering
-
-// TODO: beskriv hur autentiseringsprocessen fungerar mot backend
-
-### User flow
-
-// TODO: beskriv hur användaren flowar genom applikationen 
-
 ## Administrativt webbgränssnitt
 
 En mycket viktig del av dessa typer av webbapplikationer är att på ett så smidigt sätt som möjligt kunna ge administratörer tillgång till informationen och funktionaliteterna de behöver för att hantera data i applikationen. I detta fall har administratören flera olika typer av funktioner som behöver implementeras:
@@ -208,8 +199,6 @@ Som nämnt ovan använder vi oss av kartbiblioteket Leaflet för att visualisera
 ### Kundinformation
 Kundernas data hämtas ut genom API'et och skrivs ut i tabeller på sin egna sida. Här finns knappar för varje kund vilket ger möjlighet att editera eller ta bort kundinformation. Informationen skickas sedan genom API'et för att registreras och uppdateras i databasen.
 
-TODO: Jobba vidare med detta
-
 ## Webbgränssnitt för kunder
 
 Förutom det administrativa webbgränssnittet skall även ett för kunder utvecklas. Detta gränssnitt existerar för att kunder skall ha tillgång till följande funktioner:
@@ -230,9 +219,6 @@ På liknande sätt som detaljerna för kundernas konton, kommer även detaljer �
 
 ### Betalningar
 Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en s.k. "sandbox", med vilken vi kan simulera betalningar utan att dra pengar "på riktigt" (korrekt?).
-
-// TODO: Beskriv kanske mer i detalj dessa ovan^
-
 
 ## Applikation för kunder
 
