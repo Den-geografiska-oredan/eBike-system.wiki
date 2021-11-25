@@ -265,6 +265,7 @@ Trots att systemet är långt från färdigt så har vi tagit de stora och vikti
 
 ## Referenser
 Software architecture, https://www.oreilly.com/content/software-architecture-patterns/  
+
 [persistence-layer]: https://www.oreilly.com/content/software-architecture-patterns/
 
 What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https://stackify.com/n-tier-architecture/
