@@ -165,7 +165,7 @@ Eftersom REST-API:et kommer att stå för majoriteten av den dynamiska funktiona
 
 ### Struktur av gränssnitten
 
-Två av de tre gränssnitten, det administrativa och kundens webbgränssnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta så har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren avgör vilka funktionaliteter den får ta del av. Detta ger oss bland annat möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten, samt förenklar arbetet med att hålla ett konsekvent utseende på gränssnitten.
+Två av de tre gränssnitten, det administrativa och kundens webbgränssnitt, är uppbyggda med hjälp av samma teknologier. På grund av detta så har vi slagit ihop dessa under en och samma applikation, där inloggningen av användaren avgör vilka funktionaliteter den får ta del av. Detta ger oss bland annat möjligheten att på ett enkelt sätt kunna återanvända komponenter som är gemensamma för de två olika gränssnitten, samt förenklar arbetet med att hålla ett konsekvent utseende på dessa.
 
 Det tredje gränssnittet, kundapplikationen, kommer även den utvecklas i React.js. Dock kommer denna byggas ut till en mobilapp genom Cordova, samt innehålla mer specifik funktionalitet, vilket ger oss anledning till att bygga upp denna från grunden istället.
 
