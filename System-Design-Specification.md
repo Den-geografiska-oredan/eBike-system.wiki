@@ -216,7 +216,7 @@ På liknande sätt som detaljerna för kundernas konton, kommer även detaljer �
 
 ### Betalningar
 Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
- bort kundinformation. Informationen skickas sedan genom API'et för att registreras och uppdateras i databasen.
+
 
 ## Webbgränssnitt för kunder
 
