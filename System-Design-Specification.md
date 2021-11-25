@@ -49,7 +49,7 @@ Systemet innehåller följande delar:
 Det är även möjligt att simulera hela systemets drift för att visa upp hur systemet fungerar i praktiken, det har kapacitet för flera tusentals kunder och cyklar.
 
 ## Arktitektur
-EBike-systemets arkitektur påminner om _N-tier_-arkitektur (även kallad _Multi-tier_-arkitektur), vilket innebär att systemet är byggt i olika lager/nivåer. Man brukar framför allt prata om dessa tre olika lager: 
+EBike-systemets arkitektur påminner om _N-tier_-arkitektur (även kallad _Multi-tier_-arkitektur), vilket innebär att systemet är byggt i olika lager/nivåer (Altvater 2017). Man brukar framför allt prata om dessa tre olika lager: 
 - Presentation tier
 - Logic tier 
 - Data tier
@@ -76,7 +76,7 @@ På bilden nedan kan man se två visualiseringar av hur de olika delarna i dessa
 _Översikt över systemets arkitektur_
 
 ## Modulär systemstruktur
-Detta system är uppbyggt av olika delar, eller moduler, alla dessa behövs för att vårt system ska nå sin fulla kapacitet. Dessa moduler består av klienter, ett API och en databas. För att vi ska kunna testköra systemet och visa dess olika funktionaliteter behövs även ett program som gör detta möjligt. Beroende på vad vi vill testa kan detta program ändras om och bytas ut. Eftersom detta system är byggt för att kunna köra och hantera elsparkcyklar i olika städer behövs ett cykelprogram som gör det möjligt att styra och köra cyklarna.
+Detta system är uppbyggt av olika delar, eller moduler, alla dessa behövs för att vårt system ska nå sin fulla kapacitet (Wikipedia 2021). Dessa moduler består av klienter, ett API och en databas. För att vi ska kunna testköra systemet och visa dess olika funktionaliteter behövs även ett program som gör detta möjligt. Beroende på vad vi vill testa kan detta program ändras om och bytas ut. Eftersom detta system är byggt för att kunna köra och hantera elsparkcyklar i olika städer behövs ett cykelprogram som gör det möjligt att styra och köra cyklarna.
 
 I systemet har vi tre klient-moduler: admin-gränssnittet, kund-gränssnittet och kund-appen. Vi behöver dessa för att alla funktioner i elsparkcykel-systemet ska användas. I admin-gränssnittet presenteras en översikt av alla cyklar och var de är parkerade, det är här man som användare kan få en sann översikt av systemet. I kund-gränssnittet kan man genom att logga in hantera en specifik kunds användaruppgifter och få en översikt av just den kundens tidigare resor och betalningar. I kund-appen kan användaren initiera en resa och åka runt på en cykel, detta är en viktig modul för att faktiskt kunna utnyttja systemet. Däremot är ingen av dessa nödvändiga individuellt, man skulle enkelt kunna byta ut klienterna och skapa nya moduler med andra ramverk och funktioner baserat på den data och de möjligheter REST-API:et ger. Vi skulle till exempel kunna bygga en stor klient-modul där alla funktionaliteter i systemet används. Då REST-API:et även finns tillgängligt för tredjeparter som kan skapa egna applikationer blir detta extra tydligt. Vi behöver ett REST-API för att kunna förmedla information mellan klienterna och databasen, denna modul är väsentlig i uppbyggnaden av systemet. REST-API:et hanterar förfrågningar från klienterna och ber om att hämta ut, ändra och skapa data i databasen baserat på dessa förfrågningar. REST-API:et hanterar sedan svaret från databasen och skickar vidare det till klienten. När kund-gränssnittet till exempel ska hämta ut kundens tidigare resor så skickas en GET-request, eller förfrågning, med kundens id till REST-API:et. Denna data hämtas då ut från databasen och skickas tillbaka i rätt format till klienten och visas upp i kund-gränssnittet. Databas-modulens roll i systemet är att ha kontakt med REST-API:et och att vänta på förfrågningar. Denna modul och byggsten är kärnan i systemet som skapar innehåll och mening. Om man skulle vilja skapa ett nytt system baserat på datan i databasen skulle man lätt kunna plocka ut databas-modulen och skapa en ny arkitektur med nya byggstenar. 
 
@@ -253,13 +253,14 @@ Cordova är att föredra om man ska skapa en hybrid app baserad på en hemsida o
 Trots att systemet är långt från färdigt så har vi tagit de stora och viktigaste besluten för vilka verktyg som ska användas och hur designen ska se ut. 
 
 ## Referenser
+
+Altvater, A 2017, _What is N-Tier Architecture? How It Works, Examples, Tutorials, and More_, Stackify, Hämtad 8 November 2021, <https://stackify.com/n-tier-architecture>
+
+_Modular Design_ 2021, Wikipedia, Hämtad 9 November 2021, <https://en.wikipedia.org/wiki/Modular_design>
+
 Software architecture, https://www.oreilly.com/content/software-architecture-patterns/  
 
 [persistence-layer]: https://www.oreilly.com/content/software-architecture-patterns/
-
-What is N-Tier Architecture? How It Works, Examples, Tutorials, and More, https://stackify.com/n-tier-architecture/
-
-Modular design, https://en.wikipedia.org/wiki/Modular_design
 
 Popularity of Javascript Frameworks, Github 2019, https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190
 <br/><br/>
