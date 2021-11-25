@@ -1,3 +1,11 @@
+# eBike-system
+
+![Girl Riding Scooter](https://github.com/DMoest/eBike-system/blob/master/images/Girl_Riding_Scooter.jpg)
+
+### Författare 
+
+## Innehållsförteckning
+
 - [Översikt](#-versikt)
 - [Arktitektur](#arktitektur)
     + [Presentation tier](#presentation-tier)
