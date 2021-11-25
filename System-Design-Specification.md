@@ -141,15 +141,16 @@ Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et o
 
 Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med systemets API. I "main" hämtas all data om de användare och de cyklar som finns tillgängliga via endpoints "bike" och "user". I programmet är det endast cykel objekten som skriver till databasen via API:et. Detta sker till "bike" endpointen för att uppdatera cykels position samt till "travel" för att skapa en ny "resa" för en användare där information om cykels start och stop information anges både med tidpunkter och positioner samt information relaterat till vilken användare cyklar vilken cykel.
 
+
 ## Webbgränssnitt
 
-Systemets tre olika gränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Följande är de tre olika gränssnitten i detta system:
+Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Som tidigare nämnt så finns det tre olika gränssnitt i detta system:
 
 - Administrativt gränssnitt (React.js, Web)
 - Kundgränssnitt (React.js, Web)
 - Kundapplikation (React.js, Cordova)
 
-För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi valt att främst använda oss av Javascriptramverket React.js. Detta är ett mycket populärt ramverk (Github, 2019) utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
+För att på ett så smärtfritt sätt som möjligt kunna uppnå de uppsatta kraven för applikationens gränssnitt, så har vi alltså valt att främst använda oss av Javascriptramverket React. Detta är ett mycket populärt ramverk utvecklat av Meta (tidigare Facebook) som används flitigt av diverse webbapplikationsutvecklare och företag. 
 
 Ramverket har vi valt delvis på grund av utvecklarnas tidigare erfarenhet av Javascriptbaserade ramverk, och delvis på grund av Reacts popularitet, vilket gör det enkelt att hitta detaljerad information om ramverket och vilket i sin tur förenklar inlärningen för de medlemmar som inte har tidigare erfarenhet av ramverket.
 
@@ -219,26 +220,6 @@ På liknande sätt som detaljerna för kundernas konton, kommer även detaljer �
 Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
 
 
-## Webbgränssnitt för kunder
-
-Förutom det administrativa webbgränssnittet skall även ett för kunder utvecklas. Detta gränssnitt existerar för att kunder skall ha tillgång till följande funktioner:
-
-- Skapa och logga in på konto
-- Se detaljer om sitt konto
-- Se detaljer över resor och kostnader
-- Sköta betalningar för både prepaid-betalningar samt prenumerationer av tjänsten
-
-### Kundregistrering och inloggning
-Denna funktion implementeras på samma sätt som de administrativa autentiseringsmetoderna nämnda ovan. Kunder har tillgång till samma inloggningsformulär som administratören, dock utan att ha den extra administratörstatusen i databasen. Dessutom har de ett registreringsformulär där de kan skapa sina konton på ett smidigt sätt.
-
-### Kontodetaljer
-Alla detaljer som samlas in av kunden existerar i databasen, och kommer därmed hämtas ut i sin egen vy med detaljerna för den inloggade kunden. Den korrekta datan hämtas ut genom att jämföra (TODO: vad kollas?).
-
-### Resedetaljer
-På liknande sätt som detaljerna för kundernas konton, kommer även detaljer över deras sparade resor listas upp i sin egna vy. Här kan de se alla resor som sparats sedan kontot skapades. Detaljerna består av reselängd, cykel ID (?) samt den fullständiga kostnaden för resan, inklusive tillägg eller rabatt beroende på statusen över den parkerade cykeln.
-
-### Betalningar
-Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en s.k. "sandbox", med vilken vi kan simulera betalningar utan att dra pengar "på riktigt" (korrekt?).
 
 ## Applikation för kunder
 
