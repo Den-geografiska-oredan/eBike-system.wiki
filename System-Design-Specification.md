@@ -145,9 +145,6 @@ Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med sys
 
 Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Följande tre olika gränssnitt finns i detta system:
 
-![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__cities.png?raw=true)
-Skiss för val av stad i administrationsgränssnittet
-
 - Administrativt gränssnitt (React.js, Web)
 - Kundgränssnitt (React.js, Web)
 - Kundapplikation (React.js, Cordova)
@@ -175,6 +172,9 @@ Det tredje gränssnittet, kundapplikationen, kommer även den utvecklas i React.
 ### UI/UX
 
 För att komma fram till en inledande struktur av gränssnitten använder vi oss av bl.a. Adobe XD för att på ett snabbt sätt kunna utveckla wireframes för de olika sidorna, komponenter, struktur och flöden för användare. Dessa kan vi sedan fortsätta utveckla och förbättra visuellt, för att sedan implementera uppdateringarna i kod.
+
+![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__cities.png?raw=true)
+Skiss för val av stad i administrationsgränssnittet
 
 ## Administrativt webbgränssnitt
 
