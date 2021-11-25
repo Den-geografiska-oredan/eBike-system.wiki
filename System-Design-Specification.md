@@ -1,12 +1,3 @@
-# eBike-system
-![Girl_Riding_Scooter](https://github.com/DMoest/eBike-system/blob/master/images/Girl_Riding_Scooter.jpg)
-### Författare
-Daniel Andersson,
-Robert Israelsson,
-Robin Granqvist &
-Sofia Herelius - Blekinge Tekniska Högskola HT2021
-<br/><br/>
-## Innehållsförteckning
 - [Översikt](#-versikt)
 - [Arktitektur](#arktitektur)
     + [Presentation tier](#presentation-tier)
@@ -26,8 +17,6 @@ Sofia Herelius - Blekinge Tekniska Högskola HT2021
   * [Hantering av data](#hantering-av-data)
   * [Struktur av gränssnitten](#struktur-av-gr-nssnitten)
   * [UI/UX](#ui-ux)
-  * [Autentisering](#autentisering)
-  * [User flow](#user-flow)
 - [Administrativt webbgränssnitt](#administrativt-webbgr-nssnitt)
   * [Inloggning (Administratör)](#inloggning--administrat-r-)
   * [Val av stad](#val-av-stad)
@@ -44,7 +33,6 @@ Sofia Herelius - Blekinge Tekniska Högskola HT2021
   * [Uthyrning av cykel](#uthyrning-av-cykel)
 - [Val av design](#val-av-design)
 - [Referenser](#referenser)
-
 <br/>
 
 ## Översikt
@@ -107,39 +95,34 @@ Autentiseringen av användare sköts bäst av en teknik vid namn OAuth som sköt
 Tekniken som används är ramverket Laravel, eftersom det efterfrågade språket är PHP och miljön och fördelarna som användningen av Laravel medför. Laravel är ett modernt ramverk som har lite av ett eget ekosystem uppbyggt runt sig för att hjälpa till med olika tekniker beroende på ändamålet. För autentisering av användare finns inbyggt support i något som heter Laravel Passport som stödjer bland annat den teknik som vi kommer implementera, OAuth2. För databasens ORM behövs inget extern verktyg då den inbyggda ORM vid namn Eloquent är av god kvalitet och kan hantera mot många olika typer av databaser direkt från start. I vårt fall finns behovet av en plug in av namnet Jenssegers/MongoDB eftersom vi önskar använda dokument-databasen MongoDB.
 
 I systemets helhet fungerar backend som ett så kallat [persistence layer][persistence-layer], på svenska kan man kalla det för ett abstraktionslager eller isoleringslager där backend sitter som validerare och förmedlare av data till och från databasen mot moduler utanför kärnan. Värdet blir högre säkerhet om implementeringen är korrekt och en mer modulär arkitektur. I längden har en modulär struktur även ekonomiska fördelar, eftersom underhåll och vidareutveckling förenklas av varje dels självständighet.
-
-
 ## Cykelprogram
-
+ 
 ### Beskrivning
-
-Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutterna som cyklas är framslumpade bland ett antal för-definierade rutter för varje stad. Cyklarna i simulationen rör sig med en fram-slumpad hastighet på mellan 5 - 20 km/h.
-
-Alla cyklar som simuleras rapporterar sin position en gång var 30:e sekund. Detta sker genom anrop till api:et som updaterar databasen med cyklarnas positioner. För att efterlikna hur systemet skulle köras i verkligheten körs varje cykel som en separat process, där en kund ser till att flytta på cykeln längs en tänkt rutt och cykeln sedan uppdaterar databasen med information om sin status och var den befinner sig. De för-definierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklient och mobil applikation.
-
+ 
+Detta program har till uppgift att simulera x antal cyklar i olika städer. Rutterna som cyklas är framslumpade bland ett antal fördefinierade rutter för varje stad. Cyklarna i simulationen rör sig med en framslumpad hastighet på mellan 5 - 20 km/h.
+Alla cyklar som simuleras rapporterar sin position en gång var 30:e sekund. Detta sker genom anrop till API:et som uppdaterar databasen med cyklarnas positioner. För att efterlikna hur systemet skulle se ut i verkligheten så körs varje cykel som en separat process, där en kund ser till att flytta på cykeln längs en tänkt rutt och cykeln sedan uppdaterar databasen med information om sin status och var den befinner sig. De fördefinierade rutterna är skapade för att visa de olika funktionerna i systemet och hur de presenteras i webbklienterna och mobilapplikationen .
+ 
 ### Arkitektur
-
-Systemet är byggt med konceptet för "Dependency Injection" (Referens) i åtanke. Tittar man på "main" som är programmets entrypoint ser man att det är här som alla "User" och "Bike" objekt som ska användas i programmet instansieras. Alla rutter som ska användas i "Customer" beräknas i "main" och skickas också med. Tittar vi i klasserna för "Customer" finns där inga motsvarande importer för Bike och User. Dessa "injectas" dvs. skickas med till klassen Customer som sedan använder dem. Systemet implementerar inte "Dependency Injection" fullt ut, men använder det i den utsträckning det känns logiskt. Systemet är också byggt med "Composition over Inheritance" principen (Källa) i åtanke. Detta innebär att istället för att använda arv för att säga att klassen "Customer" är en "User" som kan tyckas naturligt, skickas istället ett "User" objekt med och utgör en del av "Customer" klassen.
-
+Systemet är byggt med konceptet för "Dependency Injection" (Referens) i åtanke. Tittar man på "main" som är programmets entry point så ser man att det är här som alla "User"- och "Bike"-objekt som ska användas i programmet instansieras. Alla rutter som ska användas i "Customer" beräknas i "main" och skickas också med. Tittar vi i klasserna för "Customer" så finns där inga motsvarande importer för “Bike” och “User”. Dessa "injectas" det vill säga. skickas med till klassen “Customer” som sedan använder dem. Systemet implementerar inte "Dependency Injection" fullt ut, men använder det i den utsträckning som känns logisk. Systemet är också byggt med "Composition over Inheritance"-principen (Källa) i åtanke. Detta innebär att istället för att använda arv för att säga att klassen "Customer" är en "User" som kan tyckas naturligt, skickas istället ett "User"-objekt med och utgör en del av "Customer"-klassen.
+ 
 ### Flöde i systemet
-
+ 
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_sim_system.jpg)
-
-Ovan visas ett enklare flödeschema som visualiserar hur programmet körs. Entrypoint till programmet är "main" där cyklar och kunder som finns tillgängliga i databasen hämtas via API:et. När programmet startas måste det önskade antalet kunder som ska simuleras anges som commandline argument.
-
-De rutter som finns tillgängliga finns definierade i filen "routes.json", dessa rutter innehåller endast koordinater som markerar start och slut på de delsträckor som utgör rutten. När programmet startas och "main" initieras görs först en beräkning av varje rutt för varje hastighets intervall mellan 5 - 25 (Källa ?). Detta mostsvarar de hastigheter som cyklarna ska hålla. De beräknade rutterna i olika fartintervall sparas tillsammans med vilken stad de tillhör i en "dictionary" variabel i "main" som sedan skickas med och används av övriga delar av systemet.
-
-När rutterna är beräknade väljs sedan de önskade antalet användare ut slumpvis bland de användare som finns tillgängliga. När detta är gjort startas en loop som itererar över de utvalda användarna. För varje användare slumpas en cykel från databasen fram från de som finns tillgängliga. När detta är gjort startas en process för varje cykel upp som initierar ett "customer" objekt. Varje customer objekt initieras med den framslumpade användaren och cykeln tillsammans med de beräknade rutterna.
-
-I varje process som nu skapats körs alltså ett customer objekt. I varje customer slumpas nu en rutt fram från den stad som motsvarar användarens. Denna rutt itereras sedan över för att uppdatera cykelns position längs rutten. Här används en timeout för att styra uppdateringarna till var 10:e sekund. Här startas och stoppas även cykeln och batteristatus kontrolleras för att avgöra om cykeln ska stanna när den befinner sig inom ett parkeringsområde.
-
-Varje cykelobjekt innehåller funktionallitet för att göra anrop till API:et och på så sätt uppdatera sina positioner. Detta sker var 30:e sekund. Cykelobjektet innehåller även en funktion för att kontrollera om den befinner sig inom ett parkeringsområde. Denna information behövs för att sedan kunna avgöra korrekt debitering för cykelturen.
-
-### API interaktion
-
+ 
+Ovan visas ett enklare flödesschema som visualiserar hur programmet körs. Entrypoint till programmet är "main" där de cyklar och kunder som finns tillgängliga i databasen hämtas via API:et. När programmet startas måste det önskade antalet kunder som ska simuleras anges som commandline argument.
+ 
+De rutter som finns tillgängliga finns definierade i filen "routes.json", dessa rutter innehåller endast koordinater som markerar start och slut på de delsträckor som utgör rutten. När programmet startas och "main" initieras görs först en beräkning av varje rutt för varje hastighets intervall mellan 5 - 25 (Källa ?). Detta motsvarar de hastigheter som cyklarna ska hålla. De beräknade rutterna i olika fartintervall sparas tillsammans med vilken stad de tillhör i en "dictionary"-variabel i "main" som sedan skickas med och används av övriga delar av systemet.
+ 
+När rutterna är beräknade väljs sedan de önskade antalet användare ut slumpvis bland de användare som finns tillgängliga. När detta är gjort startas en loop som itererar över de utvalda användarna. För varje användare så slumpas en cykel fram från databasen av de som är tillgängliga. När detta är gjort startas en process för varje cykel upp som initierar ett "Customer"-objekt. Varje “Customer”-objekt initieras med den framslumpade användaren och cykeln tillsammans med de beräknade rutterna.
+I varje process som nu har skapats så körs alltså ett “Customer”-objekt. I varje “Customer” slumpas nu en rutt fram från den stad som motsvarar användarens. Denna rutt itereras sedan över för att uppdatera cykelns position längs rutten. Här används en timeout för att styra uppdateringarna till var 10:e sekund. Här startas och stoppas även cykeln och batteristatusen kontrolleras för att avgöra om cykeln ska stanna när den befinner sig inom ett parkeringsområde.
+ 
+Varje cykelobjekt innehåller funktionalitet för att göra anrop till API:et och på så sätt uppdatera sina positioner. Detta sker var 30:e sekund. Cykelobjektet innehåller även en funktion för att kontrollera om den befinner sig inom ett parkeringsområde. Denna information behövs för att sedan kunna avgöra korrekt debitering för cykelturen.
+ 
+### API-interaktion
+ 
 ![Overview of bike-simulation system](https://github.com/DMoest/eBike-system/blob/master/images/bike_simulator_endpoints.jpg)
-
-Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med systemets API. I "main" hämtas all data om de användare och de cyklar som finns tillgängliga via endpoints "bike" och "user". I programmet är det endast cykel objekten som skriver till databasen via API:et. Detta sker till "bike" endpointen för att uppdatera cykels position samt till "travel" för att skapa en ny "resa" för en användare där information om cykels start och stop information anges både med tidpunkter och positioner samt information relaterat till vilken användare cyklar vilken cykel.
+ 
+Ovan kan man se en enkel visualisering på hur cykelprogrammet interagerar med systemets API. I "main" hämtas all data ut om de användare och de cyklar som finns tillgängliga via endpointsen "bike" och "user". I programmet är det endast cykelobjekten som skriver till databasen via API:et. Detta sker till "bike"-endpointen för att uppdatera cykelns position samt till "travel" för att skapa en ny "resa" för en användare där information om cykelns start- och stop-information anges både med tidpunkter och positioner, samt information relaterat till vilken användare som cyklar på vilken cykel.
 
 ## Webbgränssnitt
 
@@ -222,7 +205,7 @@ Alla detaljer som samlas in av kunden existerar i databasen, och kommer därmed 
 På liknande sätt som detaljerna för kundernas konton, kommer även detaljer över deras sparade resor listas upp i sin egna vy. Här kan de se alla resor som sparats sedan kontot skapades. Detaljerna består av reslängd, cykel-id samt den fullständiga kostnaden för resan, inklusive tillägg eller rabatt beroende på statusen över den parkerade cykeln.
 
 ### Betalningar
-Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till en att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
+Kundernas betalningar kommer att skötas med hjälp av Stripe, vilket är ett välanvänt betalningssystem som även accepterar kortbetalningar. Detta system ger oss tillgång till att testa betalningsflödet utan att dra pengar från ett konto "på riktigt".
 
 
 ## Applikation för kunder
