@@ -145,6 +145,9 @@ Ovan kan ses en enkel visualisering på hur cykel-programmet interagerar med sys
 
 Systemets tre olika webbgränssnitt är skapade för att användarna skall ha möjlighet att på ett enkelt och strukturerat sätt kunna hantera systemet. Följande tre olika gränssnitt finns i detta system:
 
+![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__cities.png?raw=true)
+Skiss för val av stad i administrationsgränssnittet
+
 - Administrativt gränssnitt (React.js, Web)
 - Kundgränssnitt (React.js, Web)
 - Kundapplikation (React.js, Cordova)
@@ -183,6 +186,9 @@ En mycket viktig del av dessa typer av webbapplikationer är att på ett så smi
 - Stationers positioner samt antal
 - Kunders fullständiga information, samt funktionalitet för att editera samt radera
 - Kartor med uppdaterad positionsdata för olika objekt
+
+![Administrationsgränssnitt](https://github.com/DMoest/eBike-system/blob/master/images/ebike__bikes.png?raw=true)
+Skiss för cykeltabell för administrationsgränssnittet
 
 ### Inloggning (Administratör)
 Vi använder oss av samma autentiseringfunktionalitet som för andra användare som loggar in i systemet. För utvalda administratörer ger vi dock en specifik status i databasen, som måste matcha den inloggade användaren. Detta betyder att ingen obehörig ska ha möjlighet att få ta del av administratörens funktionalitet. Datan skickas på ett säkert sätt genom ett formulär till API:et, och autentiseras med hjälp av oAuth.
